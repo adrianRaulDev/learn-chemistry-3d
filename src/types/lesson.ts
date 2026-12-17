@@ -6,9 +6,17 @@ export type SceneType =
   | "crystal"
   | "molecule"
   | "beaker-ph"
+  | "dissolve"
+  | "balance"
+  | "spectrophotometer"
   | "gas-piston"
+  | "thermochemistry"
+  | "kinetics"
+  | "equilibrium"
   | "daniell-cell"
-  | "titration";
+  | "organic-chains"
+  | "titration"
+  | "water-treatment";
 
 export interface Hotspot {
   id: string;

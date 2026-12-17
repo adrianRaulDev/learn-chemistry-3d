@@ -1,0 +1,126 @@
+{
+  "id": 16,
+  "slug": "estacao-de-tratamento",
+  "module": "Sistemas Complexos",
+  "title": "Estação de Tratamento",
+  "subtitle": "Projeto Final: integre neutralização de pH, floculação e cloração para tornar água contaminada potável.",
+  "scene": {
+    "type": "water-treatment",
+    "cameraPosition": [
+      0,
+      2.4,
+      8.8
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "baseDose": 0,
+      "flocculant": 0,
+      "chlorine": 0
+    },
+    "hotspots": [
+      {
+        "id": "tank1",
+        "label": "Tanque 1 · Neutralização",
+        "description": "A água bruta chega ácida (pH 4,0). Adicione base até atingir pH 7,0.",
+        "position": [
+          -2.4,
+          1.1,
+          0
+        ]
+      },
+      {
+        "id": "tank2",
+        "label": "Tanque 2 · Floculação",
+        "description": "O floculante agrupa partículas de barro para que precipitem no fundo.",
+        "position": [
+          0,
+          1.1,
+          0
+        ]
+      },
+      {
+        "id": "tank3",
+        "label": "Tanque 3 · Cloração Final",
+        "description": "Dose controlada de cloro elimina micro-organismos sem deixar sabor excessivo.",
+        "position": [
+          2.4,
+          1.1,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "Parabéns por chegar ao Projeto Final! Aqui você aplica o que viu no curso para operar uma mini Estação de Tratamento de Água (ETA).",
+      "highlights": [
+        "Etapa 1: Corrija a acidez da água bruta até pH neutro (7,0).",
+        "Etapa 2: Adicione floculante suficiente para zerar a turbidez (0%).",
+        "Etapa 3: Ajuste a cloração na medida exata para atingir 100% de pureza."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Engenharia Química no Cotidiano",
+        "body": "Estações reais combinam química ácido-base, precipitação de coloides e cinética de desinfecção em fluxo contínuo."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Meta de Potabilidade",
+        "expression": "pH = 7,0 · Turbidez = 0% · Pureza = 100%",
+        "explanation": "Todos os 3 tanques devem operar na dosagem correta."
+      }
+    ],
+    "challenge": {
+      "prompt": "Aprove a água da estação (100% de pureza): ajuste Base = 3, Floculante = 4 e Cloro = 2.",
+      "targetState": {
+        "baseDose": 3,
+        "flocculant": 4,
+        "chlorine": 2
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "baseDose",
+      "type": "slider",
+      "label": "Tanque 1: Base Neutralizante",
+      "min": 0,
+      "max": 6,
+      "step": 1,
+      "unit": "doses",
+      "defaultValue": 0
+    },
+    {
+      "id": "flocculant",
+      "type": "slider",
+      "label": "Tanque 2: Floculante",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "doses",
+      "defaultValue": 0
+    },
+    {
+      "id": "chlorine",
+      "type": "slider",
+      "label": "Tanque 3: Cloração",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "ppm",
+      "defaultValue": 0
+    }
+  ],
+  "monitorFields": [
+    "waterPh",
+    "waterTurbidity",
+    "waterPurity",
+    "waterStatus"
+  ]
+}

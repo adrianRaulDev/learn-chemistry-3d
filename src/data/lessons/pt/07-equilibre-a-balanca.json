@@ -1,0 +1,124 @@
+{
+  "id": 7,
+  "slug": "equilibre-a-balanca",
+  "module": "Soluções",
+  "title": "Equilibre a Balança",
+  "subtitle": "Ajuste os coeficientes estequiométricos para conservar a massa em uma reação química.",
+  "scene": {
+    "type": "balance",
+    "cameraPosition": [
+      0,
+      1.8,
+      7.2
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "ch4": 1,
+      "o2": 1,
+      "co2": 1,
+      "h2o": 1
+    },
+    "hotspots": [
+      {
+        "id": "reagents-pan",
+        "label": "Reagentes (CH₄ + O₂)",
+        "description": "Substâncias iniciais antes da combustão.",
+        "position": [
+          -2.0,
+          0.5,
+          0
+        ]
+      },
+      {
+        "id": "products-pan",
+        "label": "Produtos (CO₂ + H₂O)",
+        "description": "Substâncias formadas. A contagem de cada átomo deve ser idêntica à esquerda.",
+        "position": [
+          2.0,
+          0.5,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "Pela Lei de Lavoisier (Conservação das Massas), nenhum átomo é criado ou destruído em uma reação química — eles apenas se reorganizam.",
+      "highlights": [
+        "Balancear significa igualar o número de átomos de cada elemento nos dois lados.",
+        "Nunca altere os índices das fórmulas; mude apenas os coeficientes na frente.",
+        "Quando a balança ficar horizontal e verde, a equação está balanceada."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Combustão Completa",
+        "body": "Queimar gás metano (CH₄) com oxigênio suficiente produz sempre gás carbônico (CO₂) e água (H₂O)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Reação a Balancear",
+        "expression": "a CH₄ + b O₂ → c CO₂ + d H₂O",
+        "explanation": "Encontre os menores números inteiros para a, b, c e d."
+      }
+    ],
+    "challenge": {
+      "prompt": "Balanceie a combustão do metano ajustando os coeficientes para 1 CH₄ + 2 O₂ → 1 CO₂ + 2 H₂O.",
+      "targetState": {
+        "ch4": 1,
+        "o2": 2,
+        "co2": 1,
+        "h2o": 2
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "ch4",
+      "type": "counter",
+      "label": "Coeficiente CH₄",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "defaultValue": 1
+    },
+    {
+      "id": "o2",
+      "type": "counter",
+      "label": "Coeficiente O₂",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "defaultValue": 1
+    },
+    {
+      "id": "co2",
+      "type": "counter",
+      "label": "Coeficiente CO₂",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "defaultValue": 1
+    },
+    {
+      "id": "h2o",
+      "type": "counter",
+      "label": "Coeficiente H₂O",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "defaultValue": 1
+    }
+  ],
+  "monitorFields": [
+    "balEquation",
+    "balCarbon",
+    "balHydrogen",
+    "balOxygen"
+  ]
+}

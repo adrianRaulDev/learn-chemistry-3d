@@ -1,0 +1,100 @@
+{
+  "id": 6,
+  "slug": "dissolva-na-agua",
+  "module": "Soluções",
+  "title": "Dissolva na Água",
+  "subtitle": "Entenda por que sal e açúcar se dissolvem na água enquanto o óleo forma uma camada separada.",
+  "scene": {
+    "type": "dissolve",
+    "cameraPosition": [
+      0,
+      1.8,
+      6.2
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "solute": "salt",
+      "stirring": false
+    },
+    "hotspots": [
+      {
+        "id": "water-solvent",
+        "label": "Água (Solvente Polar)",
+        "description": "Moléculas com polo positivo (H) e negativo (O) que atraem íons e substâncias polares.",
+        "position": [
+          1.3,
+          0.2,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "Na química de soluções vale a regra de ouro: semelhante dissolve semelhante. A água é polar e dissolve muito bem sais iônicos e moléculas polares.",
+      "highlights": [
+        "Na solvatação, moléculas de água cercam e separam os íons do sal.",
+        "O óleo é apolar e não forma interações fortes com a água, flutuando separado.",
+        "Agitar acelera o contato entre soluto e solvente."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Mistura Homogênea vs. Heterogênea",
+        "body": "Quando o soluto se dissolve totalmente, vemos uma única fase (homogênea). Água + óleo exibe duas fases visíveis (heterogênea)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Dissociação do Sal",
+        "expression": "NaCl(s) → Na⁺(aq) + Cl⁻(aq)",
+        "explanation": "Íons livres em meio aquoso tornam a solução condutora de eletricidade."
+      }
+    ],
+    "challenge": {
+      "prompt": "Selecione o Sal (NaCl) e ative a agitação para completar a solvatação.",
+      "targetState": {
+        "solute": "salt",
+        "stirring": true
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "solute",
+      "type": "select",
+      "label": "Escolha o Soluto",
+      "defaultValue": "salt",
+      "options": [
+        {
+          "value": "salt",
+          "label": "Sal de Cozinha (NaCl · Iônico)"
+        },
+        {
+          "value": "sugar",
+          "label": "Açúcar (Sacarose · Polar)"
+        },
+        {
+          "value": "oil",
+          "label": "Óleo Vegetal (Apolar)"
+        }
+      ]
+    },
+    {
+      "id": "stirring",
+      "type": "toggle",
+      "label": "Agitar mistura",
+      "defaultValue": false
+    }
+  ],
+  "monitorFields": [
+    "soluteName",
+    "solutePolarity",
+    "mixtureType",
+    "interactionType"
+  ]
+}

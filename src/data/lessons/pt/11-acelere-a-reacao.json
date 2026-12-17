@@ -1,0 +1,98 @@
+{
+  "id": 11,
+  "slug": "acelere-a-reacao",
+  "module": "Gases e Energia",
+  "title": "Acelere a Reação",
+  "subtitle": "Controle temperatura, superfície de contato e catalisadores para acelerar a efervescência.",
+  "scene": {
+    "type": "kinetics",
+    "cameraPosition": [
+      0,
+      1.8,
+      6.2
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "crushed": false,
+      "temperature": 25,
+      "catalyst": false
+    },
+    "hotspots": [
+      {
+        "id": "tablet",
+        "label": "Superfície de Contato",
+        "description": "Triturar o comprimido expõe muito mais moléculas à água ao mesmo tempo.",
+        "position": [
+          0,
+          -0.9,
+          0.6
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "A cinética química estuda o quão rápido os reagentes se transformam em produtos e quais fatores aumentam a frequência de colisões eficazes.",
+      "highlights": [
+        "Triturar um sólido aumenta a superfície de contato e acelera a reação.",
+        "Aquecer a água dá mais energia cinética às moléculas.",
+        "Catalisadores oferecem um caminho alternativo com menor energia de ativação (Ea)."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "O que faz um Catalisador?",
+        "body": "Ele acelera a reação diminuindo a barreira energética (Ea) sem ser consumido no processo."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Teoria das Colisões",
+        "expression": "Velocidade ∝ Colisões Eficazes / s",
+        "explanation": "Depende de energia suficiente (≥ Ea) e orientação favorável."
+      }
+    ],
+    "challenge": {
+      "prompt": "Acelere ao máximo: triture o comprimido, ative o catalisador e aqueça a água para 60 °C.",
+      "targetState": {
+        "crushed": true,
+        "catalyst": true,
+        "temperature": 60
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "crushed",
+      "type": "toggle",
+      "label": "Comprimido Triturado",
+      "defaultValue": false
+    },
+    {
+      "id": "catalyst",
+      "type": "toggle",
+      "label": "Adicionar Catalisador",
+      "defaultValue": false
+    },
+    {
+      "id": "temperature",
+      "type": "slider",
+      "label": "Temperatura da Água",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "°C",
+      "defaultValue": 25
+    }
+  ],
+  "monitorFields": [
+    "kinRate",
+    "kinEa",
+    "kinTime",
+    "kinLabel"
+  ]
+}

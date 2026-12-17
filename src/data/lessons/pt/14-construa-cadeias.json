@@ -1,0 +1,114 @@
+{
+  "id": 14,
+  "slug": "construa-cadeias",
+  "module": "Sistemas Complexos",
+  "title": "Construa Cadeias",
+  "subtitle": "Monte cadeias carbônicas, adicione ligações duplas e acople grupos funcionais orgânicos.",
+  "scene": {
+    "type": "organic-chains",
+    "cameraPosition": [
+      0,
+      2.0,
+      7.6
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "carbons": 2,
+      "hasDoubleBond": false,
+      "functionalGroup": "alkane"
+    },
+    "hotspots": [
+      {
+        "id": "carbon-chain",
+        "label": "Cadeia Principal",
+        "description": "O número de carbonos define o prefixo IUPAC: Met (1), Et (2), Prop (3), But (4), Pent (5), Hex (6).",
+        "position": [
+          0,
+          0.8,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "A química orgânica estuda os compostos do carbono. Combinando o tamanho da cadeia, insaturações e grupos funcionais, criamos milhares de moléculas.",
+      "highlights": [
+        "O grupo −OH caracteriza os álcoois (como o etanol, de 2 carbonos).",
+        "O grupo −COOH forma ácidos carboxílicos (como o ácido etanoico do vinagre).",
+        "Ligações duplas entre carbonos mudam o infixo de '-an-' para '-en-'."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Nomenclatura IUPAC",
+        "body": "Segue a receita: Prefixo (nº de carbonos) + Infixo (tipo de ligação) + Sufixo (função orgânica)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Regra IUPAC",
+        "expression": "Prefixo + Infixo + Sufixo",
+        "explanation": "Exemplo: Et (2 C) + an (simples) + ol (álcool) = Etanol."
+      }
+    ],
+    "challenge": {
+      "prompt": "Construa a molécula de Etanol: 2 carbonos, ligação simples e grupo funcional Álcool (−OH).",
+      "targetState": {
+        "carbons": 2,
+        "hasDoubleBond": false,
+        "functionalGroup": "alcohol"
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "carbons",
+      "type": "counter",
+      "label": "Carbonos na Cadeia",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "defaultValue": 2
+    },
+    {
+      "id": "hasDoubleBond",
+      "type": "toggle",
+      "label": "Ligação Dupla (C=C)",
+      "defaultValue": false
+    },
+    {
+      "id": "functionalGroup",
+      "type": "select",
+      "label": "Grupo Funcional",
+      "defaultValue": "alkane",
+      "options": [
+        {
+          "value": "alkane",
+          "label": "Nenhum (Hidrocarboneto)"
+        },
+        {
+          "value": "alcohol",
+          "label": "Álcool (−OH)"
+        },
+        {
+          "value": "acid",
+          "label": "Ácido Carboxílico (−COOH)"
+        },
+        {
+          "value": "amine",
+          "label": "Amina (−NH₂)"
+        }
+      ]
+    }
+  ],
+  "monitorFields": [
+    "iupacName",
+    "molFormula",
+    "organicFunc"
+  ]
+}

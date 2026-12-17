@@ -1,0 +1,94 @@
+{
+  "id": 12,
+  "slug": "ache-o-equilibrio",
+  "module": "Gases e Energia",
+  "title": "Ache o Equilíbrio",
+  "subtitle": "Perturbe o sistema gasoso NO₂ ⇌ N₂O₄ e veja o Princípio de Le Chatelier mudar a cor da ampola.",
+  "scene": {
+    "type": "equilibrium",
+    "cameraPosition": [
+      0,
+      1.5,
+      6.5
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "temperature": 25,
+      "pressure": 1
+    },
+    "hotspots": [
+      {
+        "id": "ampoule",
+        "label": "Ampola NO₂ / N₂O₄",
+        "description": "NO₂ é marrom-avermelhado; N₂O₄ é incolor. As duas reações acontecem ao mesmo tempo.",
+        "position": [
+          1.05,
+          0.4,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "Em reações reversíveis fechadas, o equilíbrio dinâmico ocorre quando a velocidade direta iguala a inversa. Se você perturbar o sistema, ele reage para compensar.",
+      "highlights": [
+        "Aquecer favorece o lado endotérmico (gera mais NO₂ marrom escuro).",
+        "Aumentar a pressão favorece o lado com menos moléculas de gás (N₂O₄ incolor).",
+        "Mesmo em equilíbrio, as moléculas continuam se convertendo sem parar."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Princípio de Le Chatelier",
+        "body": "Quando um sistema em equilíbrio sofre uma perturbação externa (temperatura, pressão ou concentração), ele se desloca para minimizar esse efeito."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Reação Reversível",
+        "expression": "2 NO₂(g) ⇌ N₂O₄(g)  (ΔH < 0)",
+        "explanation": "2 mols de gás marrom se unem formando 1 mol de gás incolor."
+      }
+    ],
+    "challenge": {
+      "prompt": "Resfrie a ampola para 0 °C e aumente a pressão para 4 atm para deslocar o equilíbrio para N₂O₄ (incolor).",
+      "targetState": {
+        "temperature": 0,
+        "pressure": 4
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "temperature",
+      "type": "slider",
+      "label": "Temperatura",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "°C",
+      "defaultValue": 25
+    },
+    {
+      "id": "pressure",
+      "type": "slider",
+      "label": "Pressão",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "unit": "atm",
+      "defaultValue": 1
+    }
+  ],
+  "monitorFields": [
+    "eqShift",
+    "eqNo2",
+    "eqN2o4",
+    "eqKc"
+  ]
+}

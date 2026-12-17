@@ -1,0 +1,108 @@
+{
+  "id": 8,
+  "slug": "meca-a-concentracao",
+  "module": "Soluções",
+  "title": "Meça a Concentração",
+  "subtitle": "Atravesse uma cubeta com um feixe de laser e observe a absorção de luz pela Lei de Beer-Lambert.",
+  "scene": {
+    "type": "spectrophotometer",
+    "cameraPosition": [
+      0,
+      1.8,
+      7.2
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "soluteMoles": 0.5,
+      "waterVolume": 1.0
+    },
+    "hotspots": [
+      {
+        "id": "laser",
+        "label": "Fonte de Luz (Laser)",
+        "description": "Emite um feixe de intensidade constante em direção à amostra.",
+        "position": [
+          -2.6,
+          0.65,
+          0
+        ]
+      },
+      {
+        "id": "detector",
+        "label": "Detector Fotométrico",
+        "description": "Mede quanta luz conseguiu atravessar a solução (Transmitância).",
+        "position": [
+          2.6,
+          0.65,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "Quanto mais concentrada (escura) for uma solução colorida, mais luz ela absorve e menos luz chega ao detector do espectrofotômetro.",
+      "highlights": [
+        "Adicionar soluto aumenta a molaridade (mol/L) e a absorbância.",
+        "Adicionar água dilui a solução, deixando passar mais luz.",
+        "A Lei de Beer-Lambert relaciona absorbância diretamente à concentração."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Diluição",
+        "body": "Ao dobrar o volume de água mantendo o mesmo número de mols, a concentração cai exatamente pela metade."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Molaridade (M)",
+        "expression": "M = n / V",
+        "explanation": "Número de mols do soluto dividido pelo volume da solução em litros."
+      },
+      {
+        "label": "Lei de Beer-Lambert",
+        "expression": "A = ε · b · c",
+        "explanation": "A absorbância cresce linearmente com a concentração (c)."
+      }
+    ],
+    "challenge": {
+      "prompt": "Prepare uma solução exatamente 1,00 mol/L ajustando para 1,0 mol de soluto em 1,0 L de água.",
+      "targetState": {
+        "soluteMoles": 1.0,
+        "waterVolume": 1.0
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "soluteMoles",
+      "type": "slider",
+      "label": "Soluto (n)",
+      "min": 0.1,
+      "max": 2.0,
+      "step": 0.1,
+      "unit": "mol",
+      "defaultValue": 0.5
+    },
+    {
+      "id": "waterVolume",
+      "type": "slider",
+      "label": "Volume de Água (V)",
+      "min": 0.5,
+      "max": 2.0,
+      "step": 0.1,
+      "unit": "L",
+      "defaultValue": 1.0
+    }
+  ],
+  "monitorFields": [
+    "molarityVal",
+    "absorbanceVal",
+    "transmittanceVal"
+  ]
+}

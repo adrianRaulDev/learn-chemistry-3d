@@ -1,0 +1,103 @@
+{
+  "id": 10,
+  "slug": "sinta-o-calor",
+  "module": "Gases e Energia",
+  "title": "Sinta o Calor",
+  "subtitle": "Compare reações exotérmicas e endotérmicas acompanhando o termômetro 3D e a entalpia (ΔH).",
+  "scene": {
+    "type": "thermochemistry",
+    "cameraPosition": [
+      0,
+      1.8,
+      6.8
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "reaction": "combustion",
+      "progress": 0
+    },
+    "hotspots": [
+      {
+        "id": "thermometer",
+        "label": "Termômetro 3D",
+        "description": "A coluna vermelha sobe quando a reação libera calor e desce quando absorve calor.",
+        "position": [
+          1.85,
+          1.5,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "Toda reação química envolve troca de energia térmica com o ambiente, medida pela variação de entalpia (ΔH).",
+      "highlights": [
+        "Reações exotérmicas têm ΔH negativo e aquecem o recipiente.",
+        "Reações endotérmicas têm ΔH positivo e resfriam o recipiente.",
+        "Bolsas de gelo instantâneo usam dissolução endotérmica de nitrato de amônio."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Sinal do ΔH",
+        "body": "ΔH = H(produtos) − H(reagentes). Se os produtos têm menos energia, o excesso sai como calor (ΔH < 0)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Variação de Entalpia",
+        "expression": "ΔH = Hₚ − Hᵣ",
+        "explanation": "Negativo = Exotérmica; Positivo = Endotérmica."
+      }
+    ],
+    "challenge": {
+      "prompt": "Selecione a Bolsa de Gelo Instantâneo e leve o progresso da reação até 100% para observar o resfriamento endotérmico.",
+      "targetState": {
+        "reaction": "ice-pack",
+        "progress": 100
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "reaction",
+      "type": "select",
+      "label": "Escolha a Reação",
+      "defaultValue": "combustion",
+      "options": [
+        {
+          "value": "combustion",
+          "label": "Combustão do Etanol (Exotérmica)"
+        },
+        {
+          "value": "ice-pack",
+          "label": "Bolsa de Gelo · NH₄NO₃ (Endotérmica)"
+        },
+        {
+          "value": "neutralization",
+          "label": "Neutralização HCl + NaOH (Exotérmica)"
+        }
+      ]
+    },
+    {
+      "id": "progress",
+      "type": "slider",
+      "label": "Progresso da Reação",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "unit": "%",
+      "defaultValue": 0
+    }
+  ],
+  "monitorFields": [
+    "thermoType",
+    "deltaHVal",
+    "thermoTemp"
+  ]
+}

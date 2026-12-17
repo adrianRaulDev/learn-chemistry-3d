@@ -1,17 +1,36 @@
-# Learn Chemistry 3D (v4)
+# Learn Chemistry 3D (v1.0 — Currículo Completo)
 
 Plataforma interativa de aprendizado de química em 3D no navegador, inspirada na experiência do *Learn Arduino*.
 
-## Novidades da versão v4
-- **Módulo 1 completo (Lições 1 a 4):**
-  - Lição 1: Conheça o Átomo (`AtomScene.tsx`)
-  - Lição 2: Faça uma Ligação (`BondScene.tsx` + `bondEngine.ts`)
-  - Lição 3: Troque Elétrons / Cristal NaCl (`CrystalScene.tsx` + `ionicEngine.ts`)
-  - Lição 4: Modele a Geometria / VSEPR (`MoleculeScene.tsx` + `vseprEngine.ts`)
-- **Lição 5 (pH), Lição 9 (Gases Ideais), Lição 13 (Pilha de Daniell) e Lição 15 (Titulação)**
-- **Simulador Livre (`/sandbox`):** bancada aberta para testar qualquer um dos 8 motores 3D livremente.
-- **Tabela Periódica Completa (118 elementos):** grade interativa com lantanídeos, actinídeos, busca e detalhes.
-- **Seletor de Idioma PT / EN:** alternância instantânea de interface e nomes químicos.
+## Currículo Completo (16/16 Lições em 3D)
+### Módulo 1: Fundamentos
+1. **Conheça o Átomo** (`AtomScene`)
+2. **Faça uma Ligação** (`BondScene`)
+3. **Troque Elétrons** (`CrystalScene`)
+4. **Modele a Geometria** (`MoleculeScene` · VSEPR)
+
+### Módulo 2: Soluções
+5. **Misture Cores e pH** (`BeakerPhScene`)
+6. **Dissolva na Água** (`DissolveScene`)
+7. **Equilibre a Balança** (`BalanceScene`)
+8. **Meça a Concentração** (`SpectroScene` · Beer-Lambert)
+
+### Módulo 3: Gases e Energia
+9. **Aperte o Gás** (`GasPistonScene` · PV = nRT)
+10. **Sinta o Calor** (`ThermoScene` · Termoquímica)
+11. **Acelere a Reação** (`KineticsScene` · Cinética)
+12. **Ache o Equilíbrio** (`EquilibriumScene` · Le Chatelier)
+
+### Módulo 4: Sistemas Complexos
+13. **Gere Eletricidade** (`DaniellCellScene` · Eletroquímica)
+14. **Construa Cadeias** (`OrganicChainScene` · Química Orgânica / IUPAC)
+15. **Titule com Precisão** (`TitrationScene` · Curva em SVG)
+16. **Estação de Tratamento** (`WaterTreatmentScene` · Projeto Final)
+
+## Extras incluídos
+- **Simulador Livre (`/sandbox`):** acesso aberto a todas as 16 cenas 3D.
+- **Tabela Periódica Interativa:** todos os 118 elementos com busca e detalhes.
+- **Internacionalização PT / EN** e progresso salvo no `localStorage`.
 
 ## Como rodar localmente
 
