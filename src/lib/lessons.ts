@@ -3,8 +3,8 @@ import lesson01 from "@/data/lessons/pt/01-conheca-o-atomo.json";
 import lesson05 from "@/data/lessons/pt/05-misture-cores-ph.json";
 
 const LESSONS: LessonData[] = [
-  lesson01 as LessonData,
-  lesson05 as LessonData,
+  lesson01 as unknown as LessonData,
+  lesson05 as unknown as LessonData,
 ];
 
 export function getAllLessons(): LessonData[] {
