@@ -2,6 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import { Float } from "@react-three/drei";
 import * as THREE from "three";
 import { useLabStore } from "@/store/useLabStore";
 import { evaluateBondStatus, getBondPairInfo } from "@/lib/chemistry/bondEngine";
@@ -18,6 +19,7 @@ export function BondScene() {
   const leftRef = useRef<THREE.Group>(null);
   const rightRef = useRef<THREE.Group>(null);
   const bondsRef = useRef<THREE.Group>(null);
+  const sharedRingRef = useRef<THREE.Mesh>(null);
 
   const info = useMemo(() => getBondPairInfo(pairId), [pairId]);
   const status = useMemo(
@@ -25,12 +27,11 @@ export function BondScene() {
     [distance, info.eqDistance]
   );
 
-  // Escala visual: 1 Angstrom ≈ 1.45 unidades 3D
   const halfX = (distance * 1.45) / 2;
 
   useFrame((state, delta) => {
     const jitter = status.isRepelling
-      ? Math.sin(state.clock.elapsedTime * 45) * 0.06
+      ? Math.sin(state.clock.elapsedTime * 50) * 0.06
       : 0;
 
     if (leftRef.current) {
@@ -48,7 +49,11 @@ export function BondScene() {
       );
     }
     if (bondsRef.current) {
-      bondsRef.current.rotation.x += delta * 0.6;
+      bondsRef.current.rotation.x += delta * 0.85;
+    }
+    if (sharedRingRef.current) {
+      sharedRingRef.current.rotation.x += delta * 1.6;
+      sharedRingRef.current.rotation.y += delta * 0.7;
     }
   });
 
@@ -61,70 +66,97 @@ export function BondScene() {
 
   return (
     <group>
-      {/* Átomo A */}
-      <group ref={leftRef} position={[-halfX, 0, 0]}>
-        <mesh>
-          <sphereGeometry args={[info.atomA.radius, 32, 32]} />
-          <meshStandardMaterial
-            color={info.atomA.color}
-            roughness={0.28}
-            metalness={0.15}
-          />
-        </mesh>
-        {showCloud && (
-          <mesh>
-            <sphereGeometry args={[info.atomA.radius * 2.1, 32, 32]} />
+      <Float speed={1.4} rotationIntensity={0.12} floatIntensity={0.22}>
+        {/* Átomo A */}
+        <group ref={leftRef} position={[-halfX, 0, 0]}>
+          <mesh castShadow>
+            <sphereGeometry args={[info.atomA.radius, 40, 40]} />
             <meshPhysicalMaterial
-              color={status.isStable ? "#38bdf8" : "#64748b"}
-              transparent
-              opacity={status.isStable ? 0.22 : 0.12}
-              roughness={0.1}
-              depthWrite={false}
+              color={info.atomA.color}
+              roughness={0.14}
+              metalness={0.22}
+              clearcoat={1}
+              clearcoatRoughness={0.08}
             />
           </mesh>
-        )}
-      </group>
-
-      {/* Átomo B */}
-      <group ref={rightRef} position={[halfX, 0, 0]}>
-        <mesh>
-          <sphereGeometry args={[info.atomB.radius, 32, 32]} />
-          <meshStandardMaterial
-            color={info.atomB.color}
-            roughness={0.28}
-            metalness={0.15}
-          />
-        </mesh>
-        {showCloud && (
-          <mesh>
-            <sphereGeometry args={[info.atomB.radius * 2.1, 32, 32]} />
-            <meshPhysicalMaterial
-              color={status.isStable ? "#38bdf8" : "#64748b"}
-              transparent
-              opacity={status.isStable ? 0.22 : 0.12}
-              roughness={0.1}
-              depthWrite={false}
-            />
-          </mesh>
-        )}
-      </group>
-
-      {/* Bastões de compartilhamento (visíveis quando próximos o suficiente) */}
-      {distance <= info.eqDistance + 0.55 && (
-        <group ref={bondsRef}>
-          {bondOffsets.map((yOff, i) => (
-            <mesh key={i} position={[0, yOff, 0]} rotation={[0, 0, Math.PI / 2]}>
-              <cylinderGeometry args={[0.075, 0.075, halfX * 2, 18]} />
-              <meshStandardMaterial
-                color={status.isRepelling ? "#f87171" : "#38bdf8"}
+          {showCloud && (
+            <mesh>
+              <sphereGeometry args={[info.atomA.radius * 2.15, 36, 36]} />
+              <meshPhysicalMaterial
+                color={status.isRepelling ? "#f43f5e" : status.isStable ? "#38bdf8" : "#64748b"}
                 emissive={status.isStable ? "#0284c7" : "#000000"}
-                emissiveIntensity={0.6}
-                roughness={0.25}
+                emissiveIntensity={0.25}
+                transparent
+                opacity={status.isStable ? 0.2 : 0.11}
+                roughness={0.06}
+                clearcoat={1}
+                depthWrite={false}
               />
             </mesh>
-          ))}
+          )}
         </group>
-      )}
+
+        {/* Átomo B */}
+        <group ref={rightRef} position={[halfX, 0, 0]}>
+          <mesh castShadow>
+            <sphereGeometry args={[info.atomB.radius, 40, 40]} />
+            <meshPhysicalMaterial
+              color={info.atomB.color}
+              roughness={0.14}
+              metalness={0.22}
+              clearcoat={1}
+              clearcoatRoughness={0.08}
+            />
+          </mesh>
+          {showCloud && (
+            <mesh>
+              <sphereGeometry args={[info.atomB.radius * 2.15, 36, 36]} />
+              <meshPhysicalMaterial
+                color={status.isRepelling ? "#f43f5e" : status.isStable ? "#38bdf8" : "#64748b"}
+                emissive={status.isStable ? "#0284c7" : "#000000"}
+                emissiveIntensity={0.25}
+                transparent
+                opacity={status.isStable ? 0.2 : 0.11}
+                roughness={0.06}
+                clearcoat={1}
+                depthWrite={false}
+              />
+            </mesh>
+          )}
+        </group>
+
+        {/* Ligações brilhantes + anel orbital de compartilhamento */}
+        {distance <= info.eqDistance + 0.55 && (
+          <group ref={bondsRef}>
+            {bondOffsets.map((yOff, i) => (
+              <mesh key={i} position={[0, yOff, 0]} rotation={[0, 0, Math.PI / 2]}>
+                <cylinderGeometry args={[0.07, 0.07, halfX * 2, 24]} />
+                <meshPhysicalMaterial
+                  color={status.isRepelling ? "#f43f5e" : "#7dd3fc"}
+                  emissive={status.isRepelling ? "#e11d48" : "#0284c7"}
+                  emissiveIntensity={status.isStable ? 1.1 : 0.45}
+                  roughness={0.15}
+                  metalness={0.35}
+                  clearcoat={1}
+                />
+              </mesh>
+            ))}
+          </group>
+        )}
+
+        {status.isStable && showCloud && (
+          <mesh ref={sharedRingRef} rotation={[0, Math.PI / 2, 0]}>
+            <torusGeometry args={[0.85, 0.018, 16, 80]} />
+            <meshStandardMaterial
+              color="#7dd3fc"
+              emissive="#38bdf8"
+              emissiveIntensity={1.2}
+              transparent
+              opacity={0.55}
+            />
+          </mesh>
+        )}
+      </Float>
 
       {hotspots.map((hotspot) => (
         <Hotspot3D key={hotspot.id} hotspot={hotspot} />

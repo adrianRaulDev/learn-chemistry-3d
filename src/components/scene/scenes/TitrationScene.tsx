@@ -47,7 +47,7 @@ export function TitrationScene() {
 
   useFrame((_, delta) => {
     if (stirBarRef.current && stirrerOn) {
-      stirBarRef.current.rotation.y += delta * 14;
+      stirBarRef.current.rotation.y += delta * 15;
     }
 
     if (liquidMatRef.current) {
@@ -72,90 +72,122 @@ export function TitrationScene() {
 
   return (
     <group position={[0, -0.6, 0]}>
-      <mesh position={[0, -1.55, 0]}>
-        <boxGeometry args={[2.6, 0.35, 2.2]} />
-        <meshStandardMaterial color="#1e293b" roughness={0.5} metalness={0.3} />
+      {/* Suporte universal metálico para a bureta */}
+      <mesh position={[-1.45, 0.85, -0.35]}>
+        <cylinderGeometry args={[0.055, 0.055, 4.9, 20]} />
+        <meshStandardMaterial color="#94a3b8" metalness={0.92} roughness={0.18} />
+      </mesh>
+      <mesh position={[-0.72, 2.55, -0.18]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.04, 0.04, 1.5, 16]} />
+        <meshStandardMaterial color="#64748b" metalness={0.85} roughness={0.22} />
+      </mesh>
+
+      {/* Base do Agitador Magnético */}
+      <mesh position={[0, -1.55, 0]} receiveShadow>
+        <boxGeometry args={[2.7, 0.36, 2.3]} />
+        <meshStandardMaterial color="#0f172a" roughness={0.32} metalness={0.75} />
       </mesh>
       <mesh position={[0, -1.35, 0]}>
-        <cylinderGeometry args={[1.0, 1.0, 0.06, 40]} />
-        <meshStandardMaterial color="#cbd5e1" roughness={0.3} metalness={0.2} />
+        <cylinderGeometry args={[1.05, 1.05, 0.06, 48]} />
+        <meshStandardMaterial color="#cbd5e1" roughness={0.22} metalness={0.6} />
       </mesh>
-      <mesh position={[0.9, -1.5, 1.11]}>
-        <sphereGeometry args={[0.05, 12, 12]} />
+      <mesh position={[0.92, -1.5, 1.16]}>
+        <sphereGeometry args={[0.055, 16, 16]} />
         <meshStandardMaterial
           color={stirrerOn ? "#22c55e" : "#475569"}
           emissive={stirrerOn ? "#22c55e" : "#000000"}
-          emissiveIntensity={0.9}
+          emissiveIntensity={1.4}
         />
       </mesh>
 
+      {/* Barra magnética */}
       <mesh ref={stirBarRef} position={[0, -1.25, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <capsuleGeometry args={[0.06, 0.38, 8, 16]} />
-        <meshStandardMaterial color="#ffffff" roughness={0.2} />
+        <capsuleGeometry args={[0.06, 0.38, 10, 20]} />
+        <meshPhysicalMaterial color="#ffffff" roughness={0.12} clearcoat={1} />
       </mesh>
 
+      {/* Líquido no Erlenmeyer */}
       <mesh position={[0, -0.9, 0]}>
-        <cylinderGeometry args={[0.62, 0.92, 0.78, 40]} />
+        <cylinderGeometry args={[0.62, 0.92, 0.78, 48]} />
         <meshPhysicalMaterial
           ref={liquidMatRef}
           color={targetVisual.color}
           transparent
           opacity={targetVisual.opacity}
-          roughness={0.12}
+          roughness={0.08}
+          clearcoat={1}
         />
       </mesh>
 
+      {/* Corpo de vidro do Erlenmeyer */}
       <mesh position={[0, -0.55, 0]}>
-        <cylinderGeometry args={[0.32, 0.98, 1.55, 40, 1, true]} />
+        <cylinderGeometry args={[0.32, 0.98, 1.55, 48, 1, true]} />
         <meshPhysicalMaterial
           color="#f8fafc"
           transparent
-          opacity={0.22}
-          roughness={0.05}
+          opacity={0.25}
+          roughness={0.04}
+          clearcoat={1}
+          ior={1.5}
           side={THREE.DoubleSide}
           depthWrite={false}
         />
       </mesh>
       <mesh position={[0, 0.45, 0]}>
-        <cylinderGeometry args={[0.32, 0.32, 0.48, 32, 1, true]} />
+        <cylinderGeometry args={[0.32, 0.32, 0.48, 36, 1, true]} />
         <meshPhysicalMaterial
           color="#f8fafc"
           transparent
-          opacity={0.25}
-          roughness={0.05}
+          opacity={0.28}
+          roughness={0.04}
+          clearcoat={1}
           side={THREE.DoubleSide}
           depthWrite={false}
         />
       </mesh>
+      <mesh position={[0, 0.69, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[0.32, 0.025, 16, 36]} />
+        <meshPhysicalMaterial color="#e2e8f0" transparent opacity={0.55} clearcoat={1} />
+      </mesh>
 
+      {/* Bureta vertical de precisão */}
       <group position={[0, 2.7, 0]}>
         <mesh position={[0, 0.1, 0]}>
-          <cylinderGeometry args={[0.14, 0.14, 2.6, 24, 1, true]} />
+          <cylinderGeometry args={[0.145, 0.145, 2.6, 32, 1, true]} />
           <meshPhysicalMaterial
             color="#f8fafc"
             transparent
-            opacity={0.28}
+            opacity={0.3}
+            roughness={0.04}
+            clearcoat={1}
+            ior={1.5}
             side={THREE.DoubleSide}
             depthWrite={false}
           />
         </mesh>
         <mesh position={[0, -1.15 + buretteLiquidHeight / 2, 0]}>
-          <cylinderGeometry args={[0.11, 0.11, buretteLiquidHeight, 24]} />
-          <meshPhysicalMaterial color="#bae6fd" transparent opacity={0.45} />
+          <cylinderGeometry args={[0.11, 0.11, buretteLiquidHeight, 28]} />
+          <meshPhysicalMaterial color="#bae6fd" transparent opacity={0.5} roughness={0.08} clearcoat={1} />
         </mesh>
         <mesh position={[0, -1.25, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[0.07, 0.07, 0.42, 16]} />
-          <meshStandardMaterial color="#0284c7" roughness={0.4} />
+          <cylinderGeometry args={[0.075, 0.075, 0.44, 20]} />
+          <meshStandardMaterial color="#0284c7" metalness={0.4} roughness={0.25} />
         </mesh>
         <mesh position={[0, -1.45, 0]}>
-          <cylinderGeometry args={[0.07, 0.025, 0.35, 16]} />
-          <meshPhysicalMaterial color="#f8fafc" transparent opacity={0.4} />
+          <cylinderGeometry args={[0.07, 0.025, 0.35, 20]} />
+          <meshPhysicalMaterial color="#f8fafc" transparent opacity={0.45} clearcoat={1} />
         </mesh>
       </group>
 
+      {/* Gota glossy */}
       <mesh ref={dropRef} position={[0, 1.35, 0]} visible={false}>
-        <sphereGeometry args={[0.045, 14, 14]} />
-        <meshStandardMaterial color="#e0f2fe" transparent opacity={0.9} />
+        <sphereGeometry args={[0.05, 16, 16]} />
+        <meshPhysicalMaterial
+          color="#bae6fd"
+          emissive="#38bdf8"
+          emissiveIntensity={0.5}
+          clearcoat={1}
+        />
       </mesh>
 
       {hotspots.map((hotspot) => (

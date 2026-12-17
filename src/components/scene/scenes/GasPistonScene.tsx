@@ -9,7 +9,7 @@ import { Hotspot3D } from "../Hotspot3D";
 
 const MAX_PARTICLES = 90;
 const CYLINDER_RADIUS = 1.25;
-const CYLINDER_BASE_Y = -1.6;
+const CYLINDER_BASE_Y = -1.55;
 const CYLINDER_MAX_HEIGHT = 3.2;
 
 interface ParticleData {
@@ -21,7 +21,7 @@ function getTempColor(tempK: number): string {
   if (tempK < 250) return "#38bdf8";
   if (tempK < 400) return "#34d399";
   if (tempK < 550) return "#fbbf24";
-  return "#f87171";
+  return "#f43f5e";
 }
 
 export function GasPistonScene() {
@@ -125,41 +125,63 @@ export function GasPistonScene() {
   });
 
   return (
-    <group position={[0, -0.1, 0]}>
-      <mesh position={[0, CYLINDER_BASE_Y - 0.08, 0]}>
-        <cylinderGeometry args={[CYLINDER_RADIUS + 0.15, CYLINDER_RADIUS + 0.2, 0.16, 48]} />
-        <meshStandardMaterial color="#334155" metalness={0.5} roughness={0.4} />
+    <group position={[0, -0.15, 0]}>
+      {/* Base industrial com placa térmica brilhante */}
+      <mesh position={[0, CYLINDER_BASE_Y - 0.12, 0]} receiveShadow>
+        <cylinderGeometry args={[CYLINDER_RADIUS + 0.25, CYLINDER_RADIUS + 0.35, 0.24, 64]} />
+        <meshStandardMaterial color="#0f172a" metalness={0.85} roughness={0.25} />
+      </mesh>
+      <mesh position={[0, CYLINDER_BASE_Y + 0.01, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[CYLINDER_RADIUS + 0.04, 0.04, 16, 64]} />
+        <meshStandardMaterial
+          color={particleColor}
+          emissive={particleColor}
+          emissiveIntensity={0.8}
+        />
       </mesh>
 
+      {/* Parede de vidro reforçado + anel superior */}
       <mesh position={[0, CYLINDER_BASE_Y + CYLINDER_MAX_HEIGHT / 2, 0]}>
         <cylinderGeometry
-          args={[CYLINDER_RADIUS, CYLINDER_RADIUS, CYLINDER_MAX_HEIGHT, 48, 1, true]}
+          args={[CYLINDER_RADIUS, CYLINDER_RADIUS, CYLINDER_MAX_HEIGHT, 64, 1, true]}
         />
         <meshPhysicalMaterial
           color="#e2e8f0"
           transparent
-          opacity={0.18}
-          roughness={0.08}
+          opacity={0.22}
+          roughness={0.04}
+          clearcoat={1}
+          ior={1.5}
           side={THREE.DoubleSide}
           depthWrite={false}
         />
       </mesh>
+      <mesh position={[0, CYLINDER_BASE_Y + CYLINDER_MAX_HEIGHT, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[CYLINDER_RADIUS, 0.045, 20, 64]} />
+        <meshStandardMaterial color="#64748b" metalness={0.85} roughness={0.2} />
+      </mesh>
 
+      {/* Pistão metálico com anéis de vedação */}
       <group ref={pistonRef} position={[0, CYLINDER_BASE_Y + targetHeight, 0]}>
-        <mesh position={[0, 0.08, 0]}>
-          <cylinderGeometry args={[CYLINDER_RADIUS - 0.03, CYLINDER_RADIUS - 0.03, 0.16, 48]} />
-          <meshStandardMaterial color="#475569" metalness={0.6} roughness={0.3} />
+        <mesh position={[0, 0.09, 0]}>
+          <cylinderGeometry args={[CYLINDER_RADIUS - 0.03, CYLINDER_RADIUS - 0.03, 0.18, 64]} />
+          <meshStandardMaterial color="#475569" metalness={0.85} roughness={0.22} />
+        </mesh>
+        <mesh position={[0, 0.04, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[CYLINDER_RADIUS - 0.02, 0.035, 16, 64]} />
+          <meshStandardMaterial color="#0f172a" roughness={0.7} />
         </mesh>
         <mesh position={[0, 1.1, 0]}>
-          <cylinderGeometry args={[0.14, 0.14, 2.0, 24]} />
-          <meshStandardMaterial color="#94a3b8" metalness={0.7} roughness={0.25} />
+          <cylinderGeometry args={[0.13, 0.13, 2.0, 28]} />
+          <meshStandardMaterial color="#cbd5e1" metalness={0.92} roughness={0.16} />
         </mesh>
         <mesh position={[0, 2.1, 0]}>
-          <cylinderGeometry args={[0.55, 0.55, 0.12, 32]} />
-          <meshStandardMaterial color="#1e293b" metalness={0.4} roughness={0.5} />
+          <cylinderGeometry args={[0.58, 0.58, 0.14, 36]} />
+          <meshStandardMaterial color="#1e293b" metalness={0.75} roughness={0.3} />
         </mesh>
       </group>
 
+      {/* Partículas glossy */}
       {Array.from({ length: activeCount }).map((_, i) => (
         <mesh
           key={i}
@@ -167,12 +189,13 @@ export function GasPistonScene() {
             meshRefs.current[i] = el;
           }}
         >
-          <sphereGeometry args={[0.085, 14, 14]} />
-          <meshStandardMaterial
+          <sphereGeometry args={[0.088, 16, 16]} />
+          <meshPhysicalMaterial
             color={particleColor}
             emissive={particleColor}
-            emissiveIntensity={0.35}
-            roughness={0.25}
+            emissiveIntensity={0.65}
+            roughness={0.15}
+            clearcoat={1}
           />
         </mesh>
       ))}

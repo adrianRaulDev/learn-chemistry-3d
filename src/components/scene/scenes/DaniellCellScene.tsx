@@ -7,7 +7,7 @@ import { useLabStore } from "@/store/useLabStore";
 import { analyzeGalvanicCell } from "@/lib/chemistry/electrochemEngine";
 import { Hotspot3D } from "../Hotspot3D";
 
-const ELECTRON_COUNT = 8;
+const ELECTRON_COUNT = 10;
 
 export function DaniellCellScene() {
   const leftMetal = useLabStore((s) => String(s.params.leftMetal ?? "Zn"));
@@ -25,7 +25,6 @@ export function DaniellCellScene() {
     [leftMetal, rightMetal, circuitClosed]
   );
 
-  // Curva do fio condutor conectando a placa esquerda à direita passando pela lâmpada
   const wireCurve = useMemo(() => {
     return new THREE.CatmullRomCurve3([
       new THREE.Vector3(-1.85, 0.95, 0),
@@ -37,30 +36,29 @@ export function DaniellCellScene() {
   }, []);
 
   const wireGeo = useMemo(
-    () => new THREE.TubeGeometry(wireCurve, 40, 0.035, 10, false),
+    () => new THREE.TubeGeometry(wireCurve, 48, 0.035, 14, false),
     [wireCurve]
   );
 
-  // Ponte salina em U invertido
   const bridgeCurve = useMemo(() => {
     return new THREE.CatmullRomCurve3([
       new THREE.Vector3(-1.05, -0.5, 0),
-      new THREE.Vector3(-1.05, 1.1, 0),
-      new THREE.Vector3(0, 1.25, 0),
-      new THREE.Vector3(1.05, 1.1, 0),
+      new THREE.Vector3(-1.05, 1.12, 0),
+      new THREE.Vector3(0, 1.28, 0),
+      new THREE.Vector3(1.05, 1.12, 0),
       new THREE.Vector3(1.05, -0.5, 0),
     ]);
   }, []);
 
   const bridgeGeo = useMemo(
-    () => new THREE.TubeGeometry(bridgeCurve, 32, 0.14, 16, false),
+    () => new THREE.TubeGeometry(bridgeCurve, 40, 0.145, 20, false),
     [bridgeCurve]
   );
 
   useFrame((_, delta) => {
     const dt = Math.min(delta, 0.05);
     if (cell.direction !== "none") {
-      const speed = 0.25 + cell.voltage * 0.18;
+      const speed = 0.25 + cell.voltage * 0.2;
       phaseRef.current = (phaseRef.current + dt * speed) % 1;
     }
 
@@ -83,121 +81,141 @@ export function DaniellCellScene() {
     }
   });
 
-  const bulbGlow = cell.voltage > 0 ? Math.min(2.2, cell.voltage * 0.85) : 0;
+  const bulbGlow = cell.voltage > 0 ? Math.min(2.6, cell.voltage * 0.95) : 0;
 
   return (
     <group position={[0, -0.5, 0]}>
-      {/* Bancada */}
-      <mesh position={[0, -1.3, 0]}>
-        <boxGeometry args={[6.2, 0.2, 2.8]} />
-        <meshStandardMaterial color="#1e293b" roughness={0.6} />
+      {/* Bancada de laboratório polida */}
+      <mesh position={[0, -1.32, 0]} receiveShadow>
+        <boxGeometry args={[6.4, 0.22, 2.9]} />
+        <meshStandardMaterial color="#0f172a" metalness={0.78} roughness={0.28} />
       </mesh>
 
-      {/* Béquer Esquerdo + Solução + Placa Metálica */}
+      {/* Béquer Esquerdo */}
       <group position={[-1.65, 0, 0]}>
         <mesh position={[0, -0.45, 0]}>
-          <cylinderGeometry args={[0.92, 0.92, 1.35, 36]} />
+          <cylinderGeometry args={[0.92, 0.92, 1.35, 48]} />
           <meshPhysicalMaterial
             color={cell.left.solutionColor}
             transparent
             opacity={cell.left.solutionOpacity}
-            roughness={0.15}
+            roughness={0.08}
+            clearcoat={1}
           />
         </mesh>
         <mesh position={[0, -0.1, 0]}>
-          <cylinderGeometry args={[1.0, 1.0, 2.15, 36, 1, true]} />
+          <cylinderGeometry args={[1.0, 1.0, 2.15, 48, 1, true]} />
           <meshPhysicalMaterial
             color="#f8fafc"
             transparent
-            opacity={0.22}
+            opacity={0.24}
+            roughness={0.04}
+            clearcoat={1}
+            ior={1.5}
             side={THREE.DoubleSide}
             depthWrite={false}
           />
         </mesh>
-        {/* Placa metálica esquerda */}
-        <mesh position={[-0.2, 0.1, 0]}>
-          <boxGeometry args={[0.16, 1.8, 0.55]} />
-          <meshStandardMaterial
-            color={cell.left.plateColor}
-            metalness={0.7}
-            roughness={0.3}
-          />
+        <mesh position={[0, 0.97, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[1.0, 0.035, 16, 48]} />
+          <meshPhysicalMaterial color="#e2e8f0" transparent opacity={0.55} clearcoat={1} />
+        </mesh>
+        {/* Placa metálica esquerda + garra jacaré */}
+        <mesh position={[-0.2, 0.1, 0]} castShadow>
+          <boxGeometry args={[0.16, 1.85, 0.56]} />
+          <meshStandardMaterial color={cell.left.plateColor} metalness={0.9} roughness={0.2} />
+        </mesh>
+        <mesh position={[-0.2, 1.05, 0]}>
+          <boxGeometry args={[0.24, 0.14, 0.24]} />
+          <meshStandardMaterial color="#ef4444" roughness={0.4} />
         </mesh>
       </group>
 
-      {/* Béquer Direito + Solução + Placa Metálica */}
+      {/* Béquer Direito */}
       <group position={[1.65, 0, 0]}>
         <mesh position={[0, -0.45, 0]}>
-          <cylinderGeometry args={[0.92, 0.92, 1.35, 36]} />
+          <cylinderGeometry args={[0.92, 0.92, 1.35, 48]} />
           <meshPhysicalMaterial
             color={cell.right.solutionColor}
             transparent
             opacity={cell.right.solutionOpacity}
-            roughness={0.15}
+            roughness={0.08}
+            clearcoat={1}
           />
         </mesh>
         <mesh position={[0, -0.1, 0]}>
-          <cylinderGeometry args={[1.0, 1.0, 2.15, 36, 1, true]} />
+          <cylinderGeometry args={[1.0, 1.0, 2.15, 48, 1, true]} />
           <meshPhysicalMaterial
             color="#f8fafc"
             transparent
-            opacity={0.22}
+            opacity={0.24}
+            roughness={0.04}
+            clearcoat={1}
+            ior={1.5}
             side={THREE.DoubleSide}
             depthWrite={false}
           />
         </mesh>
-        {/* Placa metálica direita */}
-        <mesh position={[0.2, 0.1, 0]}>
-          <boxGeometry args={[0.16, 1.8, 0.55]} />
-          <meshStandardMaterial
-            color={cell.right.plateColor}
-            metalness={0.7}
-            roughness={0.3}
-          />
+        <mesh position={[0, 0.97, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[1.0, 0.035, 16, 48]} />
+          <meshPhysicalMaterial color="#e2e8f0" transparent opacity={0.55} clearcoat={1} />
+        </mesh>
+        {/* Placa metálica direita + garra */}
+        <mesh position={[0.2, 0.1, 0]} castShadow>
+          <boxGeometry args={[0.16, 1.85, 0.56]} />
+          <meshStandardMaterial color={cell.right.plateColor} metalness={0.9} roughness={0.2} />
+        </mesh>
+        <mesh position={[0.2, 1.05, 0]}>
+          <boxGeometry args={[0.24, 0.14, 0.24]} />
+          <meshStandardMaterial color="#38bdf8" roughness={0.4} />
         </mesh>
       </group>
 
-      {/* Ponte Salina */}
+      {/* Ponte Salina de vidro físico */}
       <mesh geometry={bridgeGeo}>
         <meshPhysicalMaterial
           color="#e2e8f0"
           transparent
-          opacity={0.45}
-          roughness={0.1}
+          opacity={0.4}
+          roughness={0.06}
+          clearcoat={1}
+          ior={1.48}
         />
       </mesh>
 
-      {/* Fio condutor */}
+      {/* Fio condutor metálico */}
       <mesh geometry={wireGeo}>
         <meshStandardMaterial
-          color={circuitClosed ? "#475569" : "#334155"}
-          metalness={0.5}
-          roughness={0.4}
+          color={circuitClosed ? "#94a3b8" : "#334155"}
+          metalness={0.85}
+          roughness={0.25}
         />
       </mesh>
 
-      {/* Lâmpada no topo */}
+      {/* Lâmpada de estúdio */}
       <group position={[0, 2.55, 0]}>
         <mesh position={[0, -0.22, 0]}>
-          <cylinderGeometry args={[0.16, 0.16, 0.22, 20]} />
-          <meshStandardMaterial color="#64748b" metalness={0.7} roughness={0.3} />
+          <cylinderGeometry args={[0.16, 0.16, 0.24, 24]} />
+          <meshStandardMaterial color="#94a3b8" metalness={0.9} roughness={0.2} />
         </mesh>
-        <mesh position={[0, 0.12, 0]}>
-          <sphereGeometry args={[0.3, 24, 24]} />
-          <meshStandardMaterial
-            color={bulbGlow > 0 ? "#fef08a" : "#94a3b8"}
+        <mesh position={[0, 0.14, 0]}>
+          <sphereGeometry args={[0.32, 32, 32]} />
+          <meshPhysicalMaterial
+            color={bulbGlow > 0 ? "#fef08a" : "#cbd5e1"}
             emissive={bulbGlow > 0 ? "#facc15" : "#000000"}
             emissiveIntensity={bulbGlow}
             transparent
-            opacity={bulbGlow > 0 ? 0.95 : 0.45}
+            opacity={bulbGlow > 0 ? 0.95 : 0.35}
+            roughness={0.05}
+            clearcoat={1}
           />
         </mesh>
         {bulbGlow > 0 && (
-          <pointLight color="#fde047" intensity={bulbGlow * 2} distance={5} />
+          <pointLight color="#fde047" intensity={bulbGlow * 2.5} distance={6} />
         )}
       </group>
 
-      {/* Elétrons luminosos viajando no fio */}
+      {/* Elétrons luminosos */}
       {Array.from({ length: ELECTRON_COUNT }).map((_, i) => (
         <mesh
           key={i}
@@ -205,11 +223,12 @@ export function DaniellCellScene() {
             electronRefs.current[i] = el;
           }}
         >
-          <sphereGeometry args={[0.085, 14, 14]} />
-          <meshStandardMaterial
-            color="#38bdf8"
-            emissive="#0ea5e9"
-            emissiveIntensity={1.2}
+          <sphereGeometry args={[0.085, 16, 16]} />
+          <meshPhysicalMaterial
+            color="#7dd3fc"
+            emissive="#38bdf8"
+            emissiveIntensity={1.8}
+            clearcoat={1}
           />
         </mesh>
       ))}
