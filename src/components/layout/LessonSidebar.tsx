@@ -13,7 +13,7 @@ export function LessonSidebar({ lesson }: { lesson: LessonData }) {
   const t = getText(locale);
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/90 p-4 text-slate-100 shadow-lg">
+    <section className="glass-panel rounded-2xl p-4 text-slate-100">
       <div className="mb-3">
         <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-400">
           {t.lessonPrefix} {lesson.id} · {lesson.module}

@@ -308,7 +308,7 @@ export function LabMonitor({ hideChallenge = false }: { hideChallenge?: boolean 
   };
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-950/90 p-4 text-slate-100 shadow-lg">
+    <section className="glass-panel rounded-2xl p-4 text-slate-100">
       <div className="mb-3 flex items-center justify-between border-b border-slate-800 pb-2">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />

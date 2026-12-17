@@ -2,6 +2,7 @@
 
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
+import { Float } from "@react-three/drei";
 import * as THREE from "three";
 import { useLabStore } from "@/store/useLabStore";
 import { computeVsepr } from "@/lib/chemistry/vseprEngine";
@@ -21,8 +22,8 @@ function BondCylinder({ target }: { target: [number, number, number] }) {
 
   return (
     <mesh position={midpoint} quaternion={quaternion}>
-      <cylinderGeometry args={[0.09, 0.09, length, 20]} />
-      <meshStandardMaterial color="#cbd5e1" roughness={0.35} metalness={0.2} />
+      <cylinderGeometry args={[0.085, 0.085, length, 24]} />
+      <meshStandardMaterial color="#cbd5e1" roughness={0.22} metalness={0.65} />
     </mesh>
   );
 }
@@ -39,31 +40,26 @@ function LonePairLobe({ target }: { target: [number, number, number] }) {
 
   return (
     <group position={position} quaternion={quaternion}>
-      <mesh scale={[0.55, 0.9, 0.55]}>
-        <sphereGeometry args={[0.7, 24, 24]} />
+      <mesh scale={[0.55, 0.92, 0.55]}>
+        <sphereGeometry args={[0.72, 28, 28]} />
         <meshPhysicalMaterial
           color="#a855f7"
+          emissive="#7e22ce"
+          emissiveIntensity={0.25}
           transparent
-          opacity={0.28}
-          roughness={0.2}
+          opacity={0.26}
+          roughness={0.1}
+          clearcoat={1}
           depthWrite={false}
         />
       </mesh>
       <mesh position={[-0.14, 0.25, 0]}>
-        <sphereGeometry args={[0.08, 16, 16]} />
-        <meshStandardMaterial
-          color="#e879f9"
-          emissive="#c026d3"
-          emissiveIntensity={0.8}
-        />
+        <sphereGeometry args={[0.085, 20, 20]} />
+        <meshStandardMaterial color="#f0abfc" emissive="#d946ef" emissiveIntensity={1.4} />
       </mesh>
       <mesh position={[0.14, 0.25, 0]}>
-        <sphereGeometry args={[0.08, 16, 16]} />
-        <meshStandardMaterial
-          color="#e879f9"
-          emissive="#c026d3"
-          emissiveIntensity={0.8}
-        />
+        <sphereGeometry args={[0.085, 20, 20]} />
+        <meshStandardMaterial color="#f0abfc" emissive="#d946ef" emissiveIntensity={1.4} />
       </mesh>
     </group>
   );
@@ -86,41 +82,50 @@ export function MoleculeScene() {
 
   useFrame((_, delta) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y += delta * 0.25;
+      groupRef.current.rotation.y += delta * 0.28;
     }
   });
 
   return (
     <group>
-      <group ref={groupRef}>
-        <mesh position={[0, 0, 0]}>
-          <sphereGeometry args={[0.48, 32, 32]} />
-          <meshStandardMaterial
-            color="#38bdf8"
-            roughness={0.25}
-            metalness={0.2}
-          />
-        </mesh>
+      <Float speed={1.4} rotationIntensity={0.1} floatIntensity={0.2}>
+        <group ref={groupRef}>
+          {/* Átomo central glossy */}
+          <mesh position={[0, 0, 0]} castShadow>
+            <sphereGeometry args={[0.5, 40, 40]} />
+            <meshPhysicalMaterial
+              color="#38bdf8"
+              emissive="#0369a1"
+              emissiveIntensity={0.25}
+              roughness={0.15}
+              metalness={0.2}
+              clearcoat={1}
+              clearcoatRoughness={0.08}
+            />
+          </mesh>
 
-        {vsepr.atomPositions.map((pos, idx) => (
-          <group key={`atom-${idx}`}>
-            <BondCylinder target={pos} />
-            <mesh position={pos}>
-              <sphereGeometry args={[0.34, 28, 28]} />
-              <meshStandardMaterial
-                color="#f8fafc"
-                roughness={0.3}
-                metalness={0.1}
-              />
-            </mesh>
-          </group>
-        ))}
-
-        {showLonePairs &&
-          vsepr.lonePairPositions.map((pos, idx) => (
-            <LonePairLobe key={`lp-${idx}`} target={pos} />
+          {vsepr.atomPositions.map((pos, idx) => (
+            <group key={`atom-${idx}`}>
+              <BondCylinder target={pos} />
+              <mesh position={pos} castShadow>
+                <sphereGeometry args={[0.35, 36, 36]} />
+                <meshPhysicalMaterial
+                  color="#f8fafc"
+                  roughness={0.18}
+                  metalness={0.15}
+                  clearcoat={1}
+                  clearcoatRoughness={0.1}
+                />
+              </mesh>
+            </group>
           ))}
-      </group>
+
+          {showLonePairs &&
+            vsepr.lonePairPositions.map((pos, idx) => (
+              <LonePairLobe key={`lp-${idx}`} target={pos} />
+            ))}
+        </group>
+      </Float>
 
       {hotspots.map((hotspot) => (
         <Hotspot3D key={hotspot.id} hotspot={hotspot} />

@@ -15,7 +15,7 @@ export function ControlPanel() {
   if (controls.length === 0) return null;
 
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/90 p-4 text-slate-100 shadow-lg">
+    <section className="glass-panel rounded-2xl p-4 text-slate-100">
       <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-2.5">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
           {t.experiment}
@@ -115,7 +115,7 @@ function ControlItem({ control, value, onChange }: ControlItemProps) {
             step={step}
             value={numVal}
             onChange={(e) => onChange(Number(e.target.value))}
-            className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-sky-500"
+            className="studio-slider w-full cursor-pointer"
           />
         </div>
       );

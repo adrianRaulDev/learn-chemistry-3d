@@ -31,13 +31,13 @@ export function TopNav({ currentLesson, isSandbox = false }: TopNavProps) {
 
   return (
     <>
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-950/90 px-5 py-3 backdrop-blur-md">
-        <Link href="/lessons/conheca-o-atomo" className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/20 font-mono text-sm font-bold text-sky-400">
+      <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] bg-[#050811]/80 px-5 py-3 backdrop-blur-xl">
+        <Link href="/lessons/conheca-o-atomo" className="group flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/30 bg-gradient-to-br from-sky-500/20 to-indigo-500/20 font-mono text-xs font-bold text-sky-300 shadow-[0_0_20px_-4px_rgba(56,189,248,0.45)] transition group-hover:scale-105">
             H₂O
           </div>
           <div>
-            <p className="text-sm font-bold tracking-tight text-white">
+            <p className="text-sm font-semibold tracking-tight text-white">
               {t.brandTitle}
             </p>
             <p className="text-[11px] text-slate-400">{t.brandSub}</p>
@@ -47,19 +47,19 @@ export function TopNav({ currentLesson, isSandbox = false }: TopNavProps) {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/sandbox"
-            className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
+            className={`rounded-xl border px-3.5 py-1.5 text-xs font-medium transition-all ${
               isSandbox
-                ? "border-sky-500 bg-sky-500/20 text-white"
-                : "border-slate-700 bg-slate-900 text-slate-200 hover:border-sky-500 hover:text-white"
+                ? "border-sky-400/50 bg-sky-500/20 text-sky-200 shadow-[0_0_16px_-4px_rgba(56,189,248,0.5)]"
+                : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20 hover:bg-white/[0.07] hover:text-white"
             }`}
           >
-            {t.sandbox}
+            ✦ {t.sandbox}
           </Link>
 
           <button
             type="button"
             onClick={() => setTableOpen(true)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500 hover:text-white"
+            className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-slate-300 transition-all hover:border-white/20 hover:bg-white/[0.07] hover:text-white"
           >
             {t.periodicTable}
           </button>
@@ -67,19 +67,21 @@ export function TopNav({ currentLesson, isSandbox = false }: TopNavProps) {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-sky-500 hover:text-white"
+            className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-all hover:border-sky-400/40 hover:bg-white/[0.07]"
           >
-            {t.lessons} ({doneCount}/16)
+            <span>{t.lessons}</span>
+            <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
+              {doneCount}/16
+            </span>
           </button>
 
-          {/* Seletor de idioma PT / EN */}
-          <div className="flex overflow-hidden rounded-lg border border-slate-700 bg-slate-900 text-[11px] font-semibold">
+          <div className="flex overflow-hidden rounded-xl border border-white/10 bg-white/[0.03] p-0.5 text-[11px] font-semibold">
             <button
               type="button"
               onClick={() => setLocale("pt")}
-              className={`px-2 py-1.5 transition ${
+              className={`rounded-lg px-2.5 py-1 transition ${
                 locale === "pt"
-                  ? "bg-sky-500 text-white"
+                  ? "bg-sky-500 text-white shadow-sm"
                   : "text-slate-400 hover:text-white"
               }`}
             >
@@ -88,9 +90,9 @@ export function TopNav({ currentLesson, isSandbox = false }: TopNavProps) {
             <button
               type="button"
               onClick={() => setLocale("en")}
-              className={`px-2 py-1.5 transition ${
+              className={`rounded-lg px-2.5 py-1 transition ${
                 locale === "en"
-                  ? "bg-sky-500 text-white"
+                  ? "bg-sky-500 text-white shadow-sm"
                   : "text-slate-400 hover:text-white"
               }`}
             >
