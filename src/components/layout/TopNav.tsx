@@ -36,7 +36,7 @@ export function TopNav({ currentLesson, allLessons }: TopNavProps) {
         </div>
       </div>
 
-      <nav className="flex items-center gap-2">
+      <nav className="flex flex-wrap items-center gap-2">
         {allLessons.map((l) => {
           const isCurrent = l.slug === currentLesson.slug;
           const isDone = mounted && completedLessons.includes(l.id);

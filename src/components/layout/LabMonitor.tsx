@@ -10,6 +10,10 @@ import {
   calculatePh,
   formatHPlusConcentration,
 } from "@/lib/chemistry/phEngine";
+import {
+  calculatePressureAtm,
+  kelvinToCelsius,
+} from "@/lib/chemistry/gasEngine";
 
 interface MetricItem {
   key: string;
@@ -63,18 +67,25 @@ export function LabMonitor() {
 
   if (!currentLesson) return null;
 
+  // Lição 1 (Átomo)
   const protons = Number(params.protons ?? 6);
   const neutrons = Number(params.neutrons ?? 6);
   const electrons = Number(params.electrons ?? 6);
-
   const element = getElementByZ(protons);
   const massNumber = protons + neutrons;
   const netCharge = protons - electrons;
 
+  // Lição 5 (pH)
   const acidDrops = Number(params.acidDrops ?? 0);
   const baseDrops = Number(params.baseDrops ?? 0);
   const ph = calculatePh(acidDrops, baseDrops);
   const nature = getSolutionNature(ph);
+
+  // Lição 9 (Gases Ideais)
+  const volume = Number(params.volume ?? 10);
+  const temperature = Number(params.temperature ?? 300);
+  const moles = Number(params.moles ?? 1);
+  const pressure = calculatePressureAtm(moles, temperature, volume);
 
   const computedMetrics: Record<string, MetricItem> = {
     elementName: {
@@ -115,6 +126,27 @@ export function LabMonitor() {
       label: "Caráter da Solução",
       value: nature.label,
       accent: nature.accent,
+    },
+    pressureAtm: {
+      key: "pressureAtm",
+      label: "Pressão (P)",
+      value: `${pressure.toFixed(2)} atm`,
+      accent: pressure > 8 ? "acid" : "default",
+    },
+    tempCelsius: {
+      key: "tempCelsius",
+      label: "Temperatura",
+      value: `${temperature} K (${kelvinToCelsius(temperature)} °C)`,
+    },
+    volumeL: {
+      key: "volumeL",
+      label: "Volume (V)",
+      value: `${volume} L`,
+    },
+    molesCount: {
+      key: "molesCount",
+      label: "Mols (n)",
+      value: `${moles} mol`,
     },
   };
 

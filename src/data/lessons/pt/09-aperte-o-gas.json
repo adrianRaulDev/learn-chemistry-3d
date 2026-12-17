@@ -1,0 +1,116 @@
+{
+  "id": 9,
+  "slug": "aperte-o-gas",
+  "module": "Gases",
+  "title": "Aperte o Gás",
+  "subtitle": "Comprima um gás em um cilindro e veja como pressão, volume e temperatura se relacionam.",
+  "scene": {
+    "type": "gas-piston",
+    "cameraPosition": [
+      0,
+      2.0,
+      7.8
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "volume": 10,
+      "temperature": 300,
+      "moles": 1
+    },
+    "hotspots": [
+      {
+        "id": "piston",
+        "label": "Pistão Móvel",
+        "description": "Altera o volume interno do recipiente. Menor volume significa mais colisões por segundo nas paredes.",
+        "position": [
+          0.6,
+          1.2,
+          0
+        ]
+      },
+      {
+        "id": "gas-particles",
+        "label": "Moléculas de Gás",
+        "description": "Movem-se em linha reta até colidir. Quanto maior a temperatura, maior a energia cinética média.",
+        "position": [
+          -1.2,
+          -0.5,
+          0.3
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "A pressão de um gás é causada pelas colisões constantes das suas moléculas contra as paredes do recipiente.",
+      "highlights": [
+        "Diminuir o volume aumenta a pressão (Lei de Boyle).",
+        "Aumentar a temperatura acelera as moléculas (Lei de Charles/Gay-Lussac).",
+        "Injetar mais mols coloca mais partículas colidindo ao mesmo tempo."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Gás Ideal",
+        "body": "É um modelo teórico em que as moléculas têm colisões perfeitamente elásticas e não se atraem nem se repelem entre si."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Equação de Clapeyron",
+        "expression": "P · V = n · R · T",
+        "explanation": "Onde P é pressão (atm), V é volume (L), n é mols, R = 0,0821 e T é temperatura em Kelvin (K)."
+      }
+    ],
+    "challenge": {
+      "prompt": "Comprima o volume para 5 L mantendo 1 mol a 300 K para dobrar a pressão inicial.",
+      "targetState": {
+        "volume": 5,
+        "temperature": 300,
+        "moles": 1
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "volume",
+      "type": "slider",
+      "label": "Volume (V)",
+      "min": 2,
+      "max": 20,
+      "step": 1,
+      "unit": "L",
+      "defaultValue": 10
+    },
+    {
+      "id": "temperature",
+      "type": "slider",
+      "label": "Temperatura (T)",
+      "min": 150,
+      "max": 700,
+      "step": 10,
+      "unit": "K",
+      "defaultValue": 300
+    },
+    {
+      "id": "moles",
+      "type": "slider",
+      "label": "Quantidade (n)",
+      "min": 0.5,
+      "max": 3,
+      "step": 0.5,
+      "unit": "mol",
+      "defaultValue": 1
+    }
+  ],
+  "monitorFields": [
+    "pressureAtm",
+    "tempCelsius",
+    "volumeL",
+    "molesCount"
+  ]
+}
