@@ -1,7 +1,7 @@
 {
   "id": 9,
   "slug": "aperte-o-gas",
-  "module": "Gases",
+  "module": "Gases e Energia",
   "title": "Aperte o Gás",
   "subtitle": "Comprima um gás em um cilindro e veja como pressão, volume e temperatura se relacionam.",
   "scene": {

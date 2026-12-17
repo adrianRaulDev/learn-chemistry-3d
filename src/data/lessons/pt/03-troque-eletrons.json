@@ -1,0 +1,100 @@
+{
+  "id": 3,
+  "slug": "troque-eletrons",
+  "module": "Fundamentos",
+  "title": "Troque Elétrons",
+  "subtitle": "Veja o Sódio doar um elétron ao Cloro e os íons se organizarem em um cristal de sal (NaCl).",
+  "scene": {
+    "type": "crystal",
+    "cameraPosition": [
+      0,
+      2.0,
+      6.5
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "transferred": false,
+      "latticeSize": 1
+    },
+    "hotspots": [
+      {
+        "id": "sodium",
+        "label": "Sódio (Na → Na⁺)",
+        "description": "Metal alcalino com 1 elétron na camada de valência. Ao doá-lo, encolhe e vira cátion.",
+        "position": [
+          -1.2,
+          0.9,
+          0
+        ]
+      },
+      {
+        "id": "chlorine",
+        "label": "Cloro (Cl → Cl⁻)",
+        "description": "Halogênio altamente eletronegativo. Ao receber 1 elétron, expande e vira ânion.",
+        "position": [
+          1.2,
+          0.9,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "Quando um metal encontra um ametal com grande diferença de eletronegatividade, ocorre transferência de elétrons: nasce a ligação iônica.",
+      "highlights": [
+        "Cargas opostas (Na⁺ e Cl⁻) se atraem em todas as direções.",
+        "Compostos iônicos não formam moléculas isoladas, mas redes cristalinas sólidas.",
+        "Essa organização explica o alto ponto de fusão do sal de cozinha (801 °C)."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Rede Cristalina",
+        "body": "Cada íon Na⁺ fica cercado por 6 íons Cl⁻ e vice-versa, formando um cubo rígido e estável."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Diferença de Eletronegatividade",
+        "expression": "ΔEN = |EN(Cl) − EN(Na)| = 2,23",
+        "explanation": "Valores acima de ~1,7 indicam forte caráter iônico."
+      }
+    ],
+    "challenge": {
+      "prompt": "Ative a transferência de elétron e expanda o cristal para o tamanho 3× (27 íons).",
+      "targetState": {
+        "transferred": true,
+        "latticeSize": 3
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "transferred",
+      "type": "toggle",
+      "label": "Transferir Elétron (Na → Cl)",
+      "defaultValue": false
+    },
+    {
+      "id": "latticeSize",
+      "type": "slider",
+      "label": "Tamanho do Cristal",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "unit": "×",
+      "defaultValue": 1
+    }
+  ],
+  "monitorFields": [
+    "ionCharges",
+    "deltaEN",
+    "crystalCount",
+    "bondCharacter"
+  ]
+}

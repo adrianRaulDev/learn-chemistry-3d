@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { LessonData } from "@/types/lesson";
+import { LessonData, Locale } from "@/types/lesson";
 
 type ParamValue = number | string | boolean;
 type SceneParams = Record<string, ParamValue>;
@@ -11,12 +11,14 @@ interface LabState {
   activeHotspotId: string | null;
   isChallengeCompleted: boolean;
   completedLessons: number[];
+  locale: Locale;
 
   initLesson: (lesson: LessonData) => void;
   setParam: (key: string, value: ParamValue) => void;
   resetParams: () => void;
   setActiveHotspot: (id: string | null) => void;
   resetProgress: () => void;
+  setLocale: (locale: Locale) => void;
 }
 
 function checkChallenge(
@@ -43,6 +45,7 @@ export const useLabStore = create<LabState>()(
       activeHotspotId: null,
       isChallengeCompleted: false,
       completedLessons: [],
+      locale: "pt",
 
       initLesson: (lesson) => {
         const initialParams = { ...lesson.scene.initialParams };
@@ -93,11 +96,16 @@ export const useLabStore = create<LabState>()(
           completedLessons: [],
           isChallengeCompleted: false,
         }),
+
+      setLocale: (locale) => set({ locale }),
     }),
     {
       name: "learn-chemistry-progress-v1",
       storage: createJSONStorage(() => localStorage),
-      partialize: (state) => ({ completedLessons: state.completedLessons }),
+      partialize: (state) => ({
+        completedLessons: state.completedLessons,
+        locale: state.locale,
+      }),
     }
   )
 );

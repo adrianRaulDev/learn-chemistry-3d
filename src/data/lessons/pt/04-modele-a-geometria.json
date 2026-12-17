@@ -63,7 +63,7 @@
       {
         "label": "Número Estérico (NE)",
         "expression": "NE = Átomos Ligados + Pares Livres",
-        "explanation": "Define o arranjo espacial das nuvens eletrônicas (Linear, Trigonal, Tetraédrico, etc.)."
+        "explanation": "Define o arranjo espacial das nuvens eletrônicas."
       }
     ],
     "challenge": {

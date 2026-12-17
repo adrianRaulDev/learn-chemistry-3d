@@ -3,15 +3,18 @@
 import Link from "next/link";
 import { FULL_CURRICULUM } from "@/lib/lessons";
 import { useLabStore } from "@/store/useLabStore";
+import { getText } from "@/lib/i18n";
 
 interface LessonDrawerProps {
   open: boolean;
   onClose: () => void;
-  currentSlug: string;
+  currentSlug?: string;
 }
 
 export function LessonDrawer({ open, onClose, currentSlug }: LessonDrawerProps) {
   const completedLessons = useLabStore((s) => s.completedLessons);
+  const locale = useLabStore((s) => s.locale);
+  const t = getText(locale);
 
   if (!open) return null;
 
@@ -22,9 +25,9 @@ export function LessonDrawer({ open, onClose, currentSlug }: LessonDrawerProps) 
       <div className="flex h-full w-full max-w-md flex-col border-l border-slate-800 bg-slate-900 shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate-800 px-5 py-4">
           <div>
-            <h2 className="text-sm font-bold text-white">Currículo · 16 Lições</h2>
+            <h2 className="text-sm font-bold text-white">{t.curriculumTitle}</h2>
             <p className="text-xs text-slate-400">
-              {completedLessons.length} concluídas de 16 planejadas
+              {completedLessons.length} {t.completedOf}
             </p>
           </div>
           <button
@@ -32,7 +35,7 @@ export function LessonDrawer({ open, onClose, currentSlug }: LessonDrawerProps) 
             onClick={onClose}
             className="rounded-lg border border-slate-700 px-2.5 py-1 text-xs text-slate-300 hover:bg-slate-800 hover:text-white"
           >
-            Fechar ✕
+            {t.close}
           </button>
         </div>
 
@@ -57,7 +60,7 @@ export function LessonDrawer({ open, onClose, currentSlug }: LessonDrawerProps) 
                           {item.id}. {item.title}
                         </span>
                         <span className="rounded bg-slate-800/80 px-1.5 py-0.5 text-[10px]">
-                          Em breve
+                          {t.comingSoon}
                         </span>
                       </div>
                     );
@@ -79,10 +82,10 @@ export function LessonDrawer({ open, onClose, currentSlug }: LessonDrawerProps) 
                       </span>
                       {isDone ? (
                         <span className="font-mono text-[11px] text-emerald-400">
-                          ✓ Feita
+                          {t.done}
                         </span>
                       ) : (
-                        <span className="text-[11px] text-sky-400">Abrir →</span>
+                        <span className="text-[11px] text-sky-400">{t.open}</span>
                       )}
                     </Link>
                   );

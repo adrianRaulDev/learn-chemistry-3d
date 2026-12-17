@@ -2,17 +2,21 @@
 
 import { useState } from "react";
 import { LessonData } from "@/types/lesson";
+import { useLabStore } from "@/store/useLabStore";
+import { getText } from "@/lib/i18n";
 
 type TabKey = "summary" | "concepts" | "formulas";
 
 export function LessonSidebar({ lesson }: { lesson: LessonData }) {
   const [activeTab, setActiveTab] = useState<TabKey>("summary");
+  const locale = useLabStore((s) => s.locale);
+  const t = getText(locale);
 
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/90 p-4 text-slate-100 shadow-lg">
       <div className="mb-3">
         <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-400">
-          Lição {lesson.id} · {lesson.module}
+          {t.lessonPrefix} {lesson.id} · {lesson.module}
         </span>
         <h1 className="mt-0.5 text-xl font-bold text-white">{lesson.title}</h1>
         <p className="mt-1 text-xs leading-relaxed text-slate-400">
@@ -23,9 +27,9 @@ export function LessonSidebar({ lesson }: { lesson: LessonData }) {
       <div className="mb-4 flex gap-1 rounded-lg bg-slate-950 p-1">
         {(
           [
-            ["summary", "Resumo"],
-            ["concepts", "Conceitos"],
-            ["formulas", "Fórmulas"],
+            ["summary", t.summary],
+            ["concepts", t.concepts],
+            ["formulas", t.formulas],
           ] as [TabKey, string][]
         ).map(([key, label]) => (
           <button

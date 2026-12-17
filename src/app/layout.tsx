@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Aprenda Química 3D — Lições Interativas",
-  description: "Explore átomos, moléculas e reações químicas em 3D no navegador.",
+  description: "Explore átomos, ligações, moléculas, eletroquímica e reações em 3D no navegador.",
 };
 
 export default function RootLayout({

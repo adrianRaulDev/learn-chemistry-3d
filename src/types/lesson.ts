@@ -1,11 +1,14 @@
+export type Locale = "pt" | "en";
+
 export type SceneType =
   | "atom"
-  | "molecule"
+  | "covalent-bond"
   | "crystal"
+  | "molecule"
   | "beaker-ph"
   | "gas-piston"
-  | "titration"
-  | "daniell-cell";
+  | "daniell-cell"
+  | "titration";
 
 export interface Hotspot {
   id: string;

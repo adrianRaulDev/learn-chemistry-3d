@@ -14,7 +14,7 @@ interface LessonWorkspaceProps {
   allLessons: LessonData[];
 }
 
-export function LessonWorkspace({ lesson, allLessons }: LessonWorkspaceProps) {
+export function LessonWorkspace({ lesson }: LessonWorkspaceProps) {
   const initLesson = useLabStore((s) => s.initLesson);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ export function LessonWorkspace({ lesson, allLessons }: LessonWorkspaceProps) {
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-950">
-      <TopNav currentLesson={lesson} allLessons={allLessons} />
+      <TopNav currentLesson={lesson} />
 
       <main className="grid flex-1 grid-cols-1 gap-4 p-4 lg:grid-cols-12">
         <div className="h-[55vh] lg:col-span-8 lg:h-[calc(100vh-5.5rem)]">

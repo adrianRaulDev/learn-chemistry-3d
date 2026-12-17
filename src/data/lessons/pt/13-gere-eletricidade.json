@@ -1,0 +1,148 @@
+{
+  "id": 13,
+  "slug": "gere-eletricidade",
+  "module": "Sistemas Complexos",
+  "title": "Gere Eletricidade",
+  "subtitle": "Monte uma Pilha de Daniell escolhendo dois metais e veja os elétrons acenderem a lâmpada.",
+  "scene": {
+    "type": "daniell-cell",
+    "cameraPosition": [
+      0,
+      2.2,
+      8.6
+    ],
+    "cameraTarget": [
+      0,
+      0.3,
+      0
+    ],
+    "initialParams": {
+      "leftMetal": "Zn",
+      "rightMetal": "Cu",
+      "circuitClosed": true
+    },
+    "hotspots": [
+      {
+        "id": "salt-bridge",
+        "label": "Ponte Salina",
+        "description": "Permite a migração de íons entre os béqueres para manter a neutralidade elétrica da pilha.",
+        "position": [
+          0,
+          0.85,
+          0
+        ]
+      },
+      {
+        "id": "bulb",
+        "label": "Lâmpada",
+        "description": "Acende com brilho proporcional à diferença de potencial (ΔE°) gerada pelos eletrodos.",
+        "position": [
+          0,
+          2.35,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "Uma pilha galvânica transforma energia química em elétrica usando uma reação espontânea de oxirredução separada em duas semicélulas.",
+      "highlights": [
+        "O metal com menor potencial de redução oxida (perde elétrons) e é o ânodo.",
+        "Os elétrons viajam pelo fio externo até o cátodo, gerando corrente elétrica.",
+        "Quanto maior a diferença entre os potenciais dos metais, maior a voltagem."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Pilha de Daniell Clássica",
+        "body": "Usa Zinco (−0,76 V) e Cobre (+0,34 V), produzindo uma diferença de potencial padrão de 1,10 V."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Diferença de Potencial",
+        "expression": "ΔE° = E°(cátodo) − E°(ânodo)",
+        "explanation": "Em uma pilha espontânea, ΔE° é sempre positivo."
+      }
+    ],
+    "challenge": {
+      "prompt": "Monte uma superpilha de 3,17 V escolhendo Magnésio (Mg) na esquerda e Prata (Ag) na direita, com circuito fechado.",
+      "targetState": {
+        "leftMetal": "Mg",
+        "rightMetal": "Ag",
+        "circuitClosed": true
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "leftMetal",
+      "type": "select",
+      "label": "Eletrodo Esquerdo",
+      "defaultValue": "Zn",
+      "options": [
+        {
+          "value": "Mg",
+          "label": "Magnésio · Mg (−2,37 V)"
+        },
+        {
+          "value": "Zn",
+          "label": "Zinco · Zn (−0,76 V)"
+        },
+        {
+          "value": "Fe",
+          "label": "Ferro · Fe (−0,44 V)"
+        },
+        {
+          "value": "Cu",
+          "label": "Cobre · Cu (+0,34 V)"
+        },
+        {
+          "value": "Ag",
+          "label": "Prata · Ag (+0,80 V)"
+        }
+      ]
+    },
+    {
+      "id": "rightMetal",
+      "type": "select",
+      "label": "Eletrodo Direito",
+      "defaultValue": "Cu",
+      "options": [
+        {
+          "value": "Mg",
+          "label": "Magnésio · Mg (−2,37 V)"
+        },
+        {
+          "value": "Zn",
+          "label": "Zinco · Zn (−0,76 V)"
+        },
+        {
+          "value": "Fe",
+          "label": "Ferro · Fe (−0,44 V)"
+        },
+        {
+          "value": "Cu",
+          "label": "Cobre · Cu (+0,34 V)"
+        },
+        {
+          "value": "Ag",
+          "label": "Prata · Ag (+0,80 V)"
+        }
+      ]
+    },
+    {
+      "id": "circuitClosed",
+      "type": "toggle",
+      "label": "Circuito fechado",
+      "defaultValue": true
+    }
+  ],
+  "monitorFields": [
+    "cellVoltage",
+    "anodeMetal",
+    "cathodeMetal",
+    "electronFlow"
+  ]
+}

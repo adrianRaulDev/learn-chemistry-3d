@@ -1,0 +1,115 @@
+{
+  "id": 2,
+  "slug": "faca-uma-ligacao",
+  "module": "Fundamentos",
+  "title": "Faça uma Ligação",
+  "subtitle": "Aproxime átomos até que suas nuvens eletrônicas se sobreponham e formem uma ligação covalente.",
+  "scene": {
+    "type": "covalent-bond",
+    "cameraPosition": [
+      0,
+      1.8,
+      6.2
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "pair": "H-H",
+      "distance": 2.4,
+      "showElectronCloud": true
+    },
+    "hotspots": [
+      {
+        "id": "shared-cloud",
+        "label": "Nuvem Compartilhada",
+        "description": "Os elétrons de valência passam a atrair simultaneamente os dois núcleos.",
+        "position": [
+          0,
+          0.8,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "Na ligação covalente, ametais compartilham pares de elétrons para alcançar estabilidade sem perder nem doar elétrons definitivamente.",
+      "highlights": [
+        "Existe uma distância ideal (comprimento de ligação) onde a energia é mínima.",
+        "Se os núcleos chegarem perto demais, cargas positivas se repelem.",
+        "Ligações duplas e triplas são mais curtas e mais fortes que ligações simples."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Polaridade",
+        "body": "Em moléculas como H₂ ou O₂ os elétrons são divididos por igual (apolar). Em HCl, o Cloro puxa mais forte (polar)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Ordem de Ligação",
+        "expression": "Simples (1) · Dupla (2) · Tripla (3)",
+        "explanation": "Indica quantos pares de elétrons são compartilhados entre os dois átomos."
+      }
+    ],
+    "challenge": {
+      "prompt": "Selecione o par Oxigênio (O–O) e ajuste a distância para 1,2 Å para formar a ligação dupla estável.",
+      "targetState": {
+        "pair": "O-O",
+        "distance": 1.2
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "pair",
+      "type": "select",
+      "label": "Par de Átomos",
+      "defaultValue": "H-H",
+      "options": [
+        {
+          "value": "H-H",
+          "label": "Hidrogênio + Hidrogênio (H₂)"
+        },
+        {
+          "value": "O-O",
+          "label": "Oxigênio + Oxigênio (O₂)"
+        },
+        {
+          "value": "N-N",
+          "label": "Nitrogênio + Nitrogênio (N₂)"
+        },
+        {
+          "value": "H-Cl",
+          "label": "Hidrogênio + Cloro (HCl)"
+        }
+      ]
+    },
+    {
+      "id": "distance",
+      "type": "slider",
+      "label": "Distância Internuclear",
+      "min": 0.5,
+      "max": 3.0,
+      "step": 0.1,
+      "unit": "Å",
+      "defaultValue": 2.4
+    },
+    {
+      "id": "showElectronCloud",
+      "type": "toggle",
+      "label": "Mostrar nuvem eletrônica",
+      "defaultValue": true
+    }
+  ],
+  "monitorFields": [
+    "bondPair",
+    "bondType",
+    "bondEnergy",
+    "bondStatus"
+  ]
+}

@@ -2,12 +2,15 @@
 
 import { ControlConfig } from "@/types/lesson";
 import { useLabStore } from "@/store/useLabStore";
+import { getText } from "@/lib/i18n";
 
 export function ControlPanel() {
   const controls = useLabStore((s) => s.currentLesson?.controls ?? []);
   const params = useLabStore((s) => s.params);
   const setParam = useLabStore((s) => s.setParam);
   const resetParams = useLabStore((s) => s.resetParams);
+  const locale = useLabStore((s) => s.locale);
+  const t = getText(locale);
 
   if (controls.length === 0) return null;
 
@@ -15,14 +18,14 @@ export function ControlPanel() {
     <section className="rounded-xl border border-slate-800 bg-slate-900/90 p-4 text-slate-100 shadow-lg">
       <div className="mb-4 flex items-center justify-between border-b border-slate-800 pb-2.5">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-          Experimente
+          {t.experiment}
         </h3>
         <button
           type="button"
           onClick={resetParams}
           className="rounded-md px-2 py-1 text-xs font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
         >
-          Resetar
+          {t.reset}
         </button>
       </div>
 
