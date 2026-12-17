@@ -1,0 +1,121 @@
+{
+  "id": 15,
+  "slug": "titule-com-precisao",
+  "module": "Sistemas Complexos",
+  "title": "Titule com Precisão",
+  "subtitle": "Determine a neutralização de um ácido adicionando base controlada pela bureta.",
+  "scene": {
+    "type": "titration",
+    "cameraPosition": [
+      0,
+      1.8,
+      7.6
+    ],
+    "cameraTarget": [
+      0,
+      0.2,
+      0
+    ],
+    "initialParams": {
+      "naohVolume": 0,
+      "naohMolarity": "0.1",
+      "stirrerOn": true
+    },
+    "hotspots": [
+      {
+        "id": "burette",
+        "label": "Bureta Graduada",
+        "description": "Mede com alta precisão o volume de titulante (NaOH) liberado no erlenmeyer.",
+        "position": [
+          0.35,
+          2.2,
+          0
+        ]
+      },
+      {
+        "id": "erlenmeyer",
+        "label": "Erlenmeyer com HCl + Fenolftaleína",
+        "description": "Contém 25 mL de HCl 0,1 mol/L. Fica rosa assim que a solução passa de pH 8,2.",
+        "position": [
+          1.0,
+          -1.0,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "A titulação ácido-base é uma das técnicas mais usadas em laboratórios para descobrir a concentração exata de uma solução.",
+      "highlights": [
+        "No ponto de equivalência, o número de mols de H⁺ iguala o de OH⁻ (pH = 7).",
+        "Perto desse ponto, uma única gota faz o pH saltar abruptamente.",
+        "A fenolftaleína sinaliza a viragem ficando rosa logo após o ponto de equivalência."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Curva de Titulação",
+        "body": "O gráfico de pH × Volume tem formato de 'S' porque a escala de pH é logarítmica: o salto vertical indica o ponto de equivalência."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Equivalência Ácido-Base",
+        "expression": "Mₐ · Vₐ = Mᵦ · Vᵦ",
+        "explanation": "Para ácidos e bases monopróticos (como HCl e NaOH), os mols se igualam na neutralização."
+      }
+    ],
+    "challenge": {
+      "prompt": "Com NaOH 0,1 mol/L, adicione exatamente 25 mL para atingir o ponto de equivalência (pH 7,00).",
+      "targetState": {
+        "naohVolume": 25,
+        "naohMolarity": "0.1"
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "naohVolume",
+      "type": "slider",
+      "label": "Volume de NaOH",
+      "min": 0,
+      "max": 50,
+      "step": 0.5,
+      "unit": "mL",
+      "defaultValue": 0
+    },
+    {
+      "id": "naohMolarity",
+      "type": "select",
+      "label": "Concentração do NaOH",
+      "defaultValue": "0.1",
+      "options": [
+        {
+          "value": "0.05",
+          "label": "0,05 mol/L (Mais diluído)"
+        },
+        {
+          "value": "0.1",
+          "label": "0,10 mol/L (Padrão)"
+        },
+        {
+          "value": "0.2",
+          "label": "0,20 mol/L (Mais concentrado)"
+        }
+      ]
+    },
+    {
+      "id": "stirrerOn",
+      "type": "toggle",
+      "label": "Agitador magnético",
+      "defaultValue": true
+    }
+  ],
+  "monitorFields": [
+    "titrationPh",
+    "naohVolumeMl",
+    "equivalenceVolume",
+    "titrationCurve"
+  ]
+}

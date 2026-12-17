@@ -1,0 +1,109 @@
+{
+  "id": 4,
+  "slug": "modele-a-geometria",
+  "module": "Fundamentos",
+  "title": "Modele a Geometria",
+  "subtitle": "Descubra como a repulsão entre nuvens eletrônicas define o formato 3D das moléculas.",
+  "scene": {
+    "type": "molecule",
+    "cameraPosition": [
+      0,
+      2.2,
+      6.5
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "bondedAtoms": 4,
+      "lonePairs": 0,
+      "showLonePairs": true
+    },
+    "hotspots": [
+      {
+        "id": "central-atom",
+        "label": "Átomo Central",
+        "description": "Átomo que compartilha elétrons com os ligantes e organiza a geometria ao seu redor.",
+        "position": [
+          0,
+          0.65,
+          0
+        ]
+      },
+      {
+        "id": "bond-angle",
+        "label": "Ângulo de Ligação",
+        "description": "As nuvens eletrônicas se afastam o máximo possível no espaço 3D (Teoria VSEPR).",
+        "position": [
+          1.5,
+          -0.5,
+          0.3
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "As moléculas não são planas como no papel. Segundo a Teoria VSEPR, pares de elétrons se repelem e buscam a maior distância possível entre si.",
+      "highlights": [
+        "4 átomos ligados e 0 pares livres formam um tetraedro (como o metano, CH₄).",
+        "Pares de elétrons livres empurram as ligações ainda mais forte, reduzindo o ângulo.",
+        "A água (H₂O) é angular justamente por ter 2 pares livres no oxigênio."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Por que pares livres ocupam mais espaço?",
+        "body": "Enquanto um par ligante fica preso entre dois núcleos, o par livre pertence só ao átomo central e se espalha mais, comprimindo o ângulo das ligações vizinhas."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Número Estérico (NE)",
+        "expression": "NE = Átomos Ligados + Pares Livres",
+        "explanation": "Define o arranjo espacial das nuvens eletrônicas (Linear, Trigonal, Tetraédrico, etc.)."
+      }
+    ],
+    "challenge": {
+      "prompt": "Monte a geometria da molécula de Água (H₂O): 2 átomos ligados e 2 pares de elétrons livres.",
+      "targetState": {
+        "bondedAtoms": 2,
+        "lonePairs": 2
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "bondedAtoms",
+      "type": "counter",
+      "label": "Átomos Ligados",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "defaultValue": 4
+    },
+    {
+      "id": "lonePairs",
+      "type": "counter",
+      "label": "Pares Livres (e⁻)",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "defaultValue": 0
+    },
+    {
+      "id": "showLonePairs",
+      "type": "toggle",
+      "label": "Mostrar pares livres",
+      "defaultValue": true
+    }
+  ],
+  "monitorFields": [
+    "geometryName",
+    "bondAngle",
+    "exampleFormula",
+    "stericNumber"
+  ]
+}

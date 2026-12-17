@@ -1,4 +1,4 @@
-const R = 0.0821; // Constante universal dos gases (L·atm / mol·K)
+const R = 0.0821;
 
 export function calculatePressureAtm(
   moles: number,

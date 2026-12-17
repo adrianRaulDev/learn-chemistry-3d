@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { useLabStore } from "@/store/useLabStore";
 import {
   getElementByZ,
@@ -14,6 +15,12 @@ import {
   calculatePressureAtm,
   kelvinToCelsius,
 } from "@/lib/chemistry/gasEngine";
+import { computeVsepr } from "@/lib/chemistry/vseprEngine";
+import {
+  calculateTitrationPh,
+  generateTitrationCurve,
+  getEquivalenceVolumeMl,
+} from "@/lib/chemistry/titrationEngine";
 
 interface MetricItem {
   key: string;
@@ -47,7 +54,6 @@ function PhScaleBar({ ph }: { ph: number }) {
         <div
           className="absolute top-1/2 h-5 w-2 -translate-x-1/2 -translate-y-1/2 rounded-sm border border-slate-950 bg-white shadow-md transition-all duration-300"
           style={{ left: `${percent}%` }}
-          aria-label={`pH atual: ${ph.toFixed(2)}`}
         />
       </div>
 
@@ -55,6 +61,71 @@ function PhScaleBar({ ph }: { ph: number }) {
         <span>0 · Ácido</span>
         <span>7 · Neutro</span>
         <span>14 · Básico</span>
+      </div>
+    </div>
+  );
+}
+
+function TitrationCurveChart({
+  naohVolume,
+  naohMolarity,
+  currentPh,
+}: {
+  naohVolume: number;
+  naohMolarity: number;
+  currentPh: number;
+}) {
+  const points = useMemo(
+    () => generateTitrationCurve(naohMolarity, 50),
+    [naohMolarity]
+  );
+
+  const width = 280;
+  const height = 110;
+  const pad = 12;
+
+  const mapX = (v: number) => pad + (v / 50) * (width - pad * 2);
+  const mapY = (ph: number) => height - pad - (ph / 14) * (height - pad * 2);
+
+  const pathD = points
+    .map((pt, i) => `${i === 0 ? "M" : "L"} ${mapX(pt.volume).toFixed(1)} ${mapY(pt.ph).toFixed(1)}`)
+    .join(" ");
+
+  return (
+    <div className="mt-3 rounded-lg border border-slate-800/80 bg-slate-900/70 p-3">
+      <div className="mb-1.5 flex items-center justify-between text-[11px]">
+        <span className="font-medium text-slate-400">Curva de Titulação (pH × mL)</span>
+        <span className="font-mono text-pink-400">pH {currentPh.toFixed(2)}</span>
+      </div>
+
+      <svg viewBox={`0 0 ${width} ${height}`} className="h-28 w-full overflow-visible">
+        {/* Linha guia pH 7 */}
+        <line
+          x1={pad}
+          y1={mapY(7)}
+          x2={width - pad}
+          y2={mapY(7)}
+          stroke="#334155"
+          strokeDasharray="3 3"
+          strokeWidth="1"
+        />
+        {/* Curva em S */}
+        <path d={pathD} fill="none" stroke="#38bdf8" strokeWidth="2" />
+        {/* Ponto atual */}
+        <circle
+          cx={mapX(naohVolume)}
+          cy={mapY(currentPh)}
+          r="4.5"
+          fill="#ec4899"
+          stroke="#ffffff"
+          strokeWidth="1.5"
+        />
+      </svg>
+
+      <div className="flex justify-between font-mono text-[10px] text-slate-500">
+        <span>0 mL</span>
+        <span>25 mL</span>
+        <span>50 mL</span>
       </div>
     </div>
   );
@@ -75,6 +146,11 @@ export function LabMonitor() {
   const massNumber = protons + neutrons;
   const netCharge = protons - electrons;
 
+  // Lição 4 (VSEPR)
+  const bondedAtoms = Number(params.bondedAtoms ?? 4);
+  const lonePairs = Number(params.lonePairs ?? 0);
+  const vsepr = computeVsepr(bondedAtoms, lonePairs);
+
   // Lição 5 (pH)
   const acidDrops = Number(params.acidDrops ?? 0);
   const baseDrops = Number(params.baseDrops ?? 0);
@@ -86,6 +162,12 @@ export function LabMonitor() {
   const temperature = Number(params.temperature ?? 300);
   const moles = Number(params.moles ?? 1);
   const pressure = calculatePressureAtm(moles, temperature, volume);
+
+  // Lição 15 (Titulação)
+  const naohVolume = Number(params.naohVolume ?? 0);
+  const naohMolarity = Number(params.naohMolarity ?? 0.1);
+  const titrationPh = calculateTitrationPh(naohVolume, naohMolarity);
+  const eqVol = getEquivalenceVolumeMl(naohMolarity);
 
   const computedMetrics: Record<string, MetricItem> = {
     elementName: {
@@ -109,6 +191,27 @@ export function LabMonitor() {
       value: formatChargeLabel(netCharge),
       accent:
         netCharge > 0 ? "positive" : netCharge < 0 ? "negative" : "neutral",
+    },
+    geometryName: {
+      key: "geometryName",
+      label: "Geometria",
+      value: vsepr.geometryName,
+    },
+    bondAngle: {
+      key: "bondAngle",
+      label: "Ângulo de Ligação",
+      value: vsepr.bondAngle,
+      accent: "base",
+    },
+    exampleFormula: {
+      key: "exampleFormula",
+      label: "Exemplo Real",
+      value: vsepr.exampleFormula,
+    },
+    stericNumber: {
+      key: "stericNumber",
+      label: "Número Estérico",
+      value: String(vsepr.stericNumber),
     },
     phValue: {
       key: "phValue",
@@ -148,6 +251,22 @@ export function LabMonitor() {
       label: "Mols (n)",
       value: `${moles} mol`,
     },
+    titrationPh: {
+      key: "titrationPh",
+      label: "pH no Erlenmeyer",
+      value: titrationPh.toFixed(2),
+      accent: titrationPh < 6.95 ? "acid" : titrationPh > 7.05 ? "base" : "default",
+    },
+    naohVolumeMl: {
+      key: "naohVolumeMl",
+      label: "NaOH Adicionado",
+      value: `${naohVolume.toFixed(1)} mL`,
+    },
+    equivalenceVolume: {
+      key: "equivalenceVolume",
+      label: "Ponto de Equivalência",
+      value: `${eqVol} mL`,
+    },
   };
 
   const visibleMetrics = currentLesson.monitorFields
@@ -157,6 +276,9 @@ export function LabMonitor() {
   const showPhScale =
     currentLesson.monitorFields.includes("phScale") ||
     currentLesson.monitorFields.includes("phValue");
+
+  const showTitrationCurve =
+    currentLesson.monitorFields.includes("titrationCurve");
 
   const getValueColor = (accent?: MetricItem["accent"]) => {
     switch (accent) {
@@ -206,6 +328,13 @@ export function LabMonitor() {
       </div>
 
       {showPhScale && <PhScaleBar ph={ph} />}
+      {showTitrationCurve && (
+        <TitrationCurveChart
+          naohVolume={naohVolume}
+          naohMolarity={naohMolarity}
+          currentPh={titrationPh}
+        />
+      )}
 
       {currentLesson.tabs.challenge && (
         <div
