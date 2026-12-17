@@ -1,0 +1,118 @@
+{
+  "id": 5,
+  "slug": "misture-cores-ph",
+  "module": "Soluções",
+  "title": "Misture Cores e pH",
+  "subtitle": "Observe como indicadores ácido-base revelam a acidez de uma solução em tempo real.",
+  "scene": {
+    "type": "beaker-ph",
+    "cameraPosition": [
+      0,
+      2.2,
+      7.2
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "indicator": "red-cabbage",
+      "acidDrops": 0,
+      "baseDrops": 0
+    },
+    "hotspots": [
+      {
+        "id": "dropper",
+        "label": "Conta-gotas",
+        "description": "Adiciona pequenas porções (0,05 mL) de ácido forte (HCl) ou base forte (NaOH).",
+        "position": [
+          0.3,
+          2.6,
+          0
+        ]
+      },
+      {
+        "id": "solution",
+        "label": "Solução com Indicador",
+        "description": "Moléculas orgânicas que mudam de cor conforme a concentração de íons H⁺ na água.",
+        "position": [
+          1.25,
+          -0.3,
+          0
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "A escala de pH mede quão ácida ou básica é uma solução aquosa, variando geralmente de 0 (muito ácido) até 14 (muito básico).",
+      "highlights": [
+        "pH 7 indica uma solução neutra (como água pura).",
+        "Ácidos liberam íons H⁺ e diminuem o pH.",
+        "Bases liberam íons OH⁻ e aumentam o pH."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Indicadores Ácido-Base",
+        "body": "Cada indicador tem uma faixa de viragem própria. O repolho roxo muda em quase toda a escala; já a fenolftaleína só fica rosa em meio básico."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Definição de pH",
+        "expression": "pH = -log₁₀[H⁺]",
+        "explanation": "Cada redução de 1 unidade no pH significa 10 vezes mais íons H⁺ na solução."
+      }
+    ],
+    "challenge": {
+      "prompt": "Selecione a Fenolftaleína e adicione exatamente 3 gotas de Base (NaOH) para revelar a cor rosa.",
+      "targetState": {
+        "indicator": "phenolphthalein",
+        "baseDrops": 3,
+        "acidDrops": 0
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "indicator",
+      "type": "select",
+      "label": "Indicador de pH",
+      "defaultValue": "red-cabbage",
+      "options": [
+        {
+          "value": "red-cabbage",
+          "label": "Repolho Roxo (Arco-íris)"
+        },
+        {
+          "value": "phenolphthalein",
+          "label": "Fenolftaleína (Incolor → Rosa)"
+        },
+        {
+          "value": "bromothymol-blue",
+          "label": "Azul de Bromotimol (Amarelo → Azul)"
+        }
+      ]
+    },
+    {
+      "id": "acidDrops",
+      "type": "action",
+      "label": "+ Pingar Ácido (HCl)",
+      "defaultValue": 0
+    },
+    {
+      "id": "baseDrops",
+      "type": "action",
+      "label": "+ Pingar Base (NaOH)",
+      "defaultValue": 0
+    }
+  ],
+  "monitorFields": [
+    "phValue",
+    "solutionNature",
+    "hPlusConcentration",
+    "phScale"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": 1,
+  "slug": "conheca-o-atomo",
+  "module": "Fundamentos",
+  "title": "Conheça o Átomo",
+  "subtitle": "A unidade básica da matéria, composta por um núcleo denso e uma eletrosfera.",
+  "scene": {
+    "type": "atom",
+    "cameraPosition": [
+      0,
+      2.5,
+      8
+    ],
+    "cameraTarget": [
+      0,
+      0,
+      0
+    ],
+    "initialParams": {
+      "protons": 6,
+      "neutrons": 6,
+      "electrons": 6,
+      "showOrbitals": true
+    },
+    "hotspots": [
+      {
+        "id": "nucleus",
+        "label": "Núcleo Atômico",
+        "description": "Concentra quase toda a massa do átomo, reunindo prótons (+) e nêutrons (0).",
+        "position": [
+          0,
+          0.7,
+          0
+        ]
+      },
+      {
+        "id": "valence-shell",
+        "label": "Camada de Valência",
+        "description": "A camada mais externa de elétrons (-). É ela que decide como o átomo faz ligações.",
+        "position": [
+          2.6,
+          0.2,
+          0
+        ]
+      },
+      {
+        "id": "inner-shell",
+        "label": "Camada K (Interna)",
+        "description": "Suporta no máximo 2 elétrons e fica mais próxima da atração do núcleo.",
+        "position": [
+          -1.5,
+          -0.4,
+          0.3
+        ]
+      }
+    ]
+  },
+  "tabs": {
+    "summary": {
+      "intro": "Todo elemento químico é definido pelo número de prótons no seu núcleo. O Carbono, por exemplo, sempre tem 6 prótons.",
+      "highlights": [
+        "Prótons têm carga positiva (+1) e definem o elemento.",
+        "Nêutrons estabilizam o núcleo e não têm carga (0).",
+        "Elétrons orbitam o núcleo com carga negativa (-1)."
+      ]
+    },
+    "concepts": [
+      {
+        "title": "Átomo Neutro vs. Íon",
+        "body": "Quando o número de prótons é igual ao de elétrons, o átomo é eletricamente neutro. Se ganhar ou perder elétrons, vira um íon."
+      },
+      {
+        "title": "Isótopos",
+        "body": "Mudar o número de nêutrons não muda o elemento, mas altera a massa atômica (como o Carbono-12 e o Carbono-14)."
+      }
+    ],
+    "formulas": [
+      {
+        "label": "Número de Massa (A)",
+        "expression": "A = Z + N",
+        "explanation": "Soma dos prótons (Z) com os nêutrons (N)."
+      },
+      {
+        "label": "Carga Líquida",
+        "expression": "Carga = Prótons - Elétrons",
+        "explanation": "Positiva indica cátion; negativa indica ânion."
+      }
+    ],
+    "challenge": {
+      "prompt": "Transforme este átomo de Carbono em um íon de Oxigênio com carga -2 (O²⁻).",
+      "targetState": {
+        "protons": 8,
+        "electrons": 10
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "protons",
+      "type": "counter",
+      "label": "Prótons (Z)",
+      "min": 1,
+      "max": 18,
+      "step": 1,
+      "defaultValue": 6
+    },
+    {
+      "id": "neutrons",
+      "type": "counter",
+      "label": "Nêutrons (N)",
+      "min": 0,
+      "max": 22,
+      "step": 1,
+      "defaultValue": 6
+    },
+    {
+      "id": "electrons",
+      "type": "counter",
+      "label": "Elétrons (e⁻)",
+      "min": 0,
+      "max": 18,
+      "step": 1,
+      "defaultValue": 6
+    },
+    {
+      "id": "showOrbitals",
+      "type": "toggle",
+      "label": "Mostrar camadas eletrônicas",
+      "defaultValue": true
+    }
+  ],
+  "monitorFields": [
+    "elementName",
+    "atomicNumber",
+    "massNumber",
+    "netCharge"
+  ]
+}
