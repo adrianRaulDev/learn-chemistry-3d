@@ -6,9 +6,13 @@ import {
   ElementCategory,
   ElementInfo,
   PERIODIC_ELEMENTS,
+  SHELL_NAMES,
+  getElectronShells,
+  getNeutronCount,
 } from "@/lib/chemistry/periodicTable";
 import { useLabStore } from "@/store/useLabStore";
 import { getText } from "@/lib/i18n";
+import { ElementAtomPreview3D } from "../scene/ElementAtomPreview3D";
 
 interface PeriodicTableModalProps {
   open: boolean;
@@ -47,6 +51,9 @@ export function PeriodicTableModal({ open, onClose }: PeriodicTableModalProps) {
     []
   );
 
+  const shells = useMemo(() => getElectronShells(selected.z), [selected.z]);
+  const neutrons = useMemo(() => getNeutronCount(selected), [selected]);
+
   const normalizedQuery = query.trim().toLowerCase();
   const isMatch = (el: ElementInfo) => {
     if (!normalizedQuery) return true;
@@ -70,9 +77,9 @@ export function PeriodicTableModal({ open, onClose }: PeriodicTableModalProps) {
         type="button"
         onClick={() => setSelected(el)}
         style={gridStyle}
-        className={`flex flex-col items-center justify-center rounded border p-1 transition hover:scale-110 hover:z-10 ${
+        className={`flex flex-col items-center justify-center rounded border p-1 transition hover:z-10 hover:scale-110 ${
           CATEGORY_COLORS[el.category]
-        } ${isSelected ? "ring-2 ring-white z-10" : ""} ${
+        } ${isSelected ? "z-10 ring-2 ring-white shadow-lg" : ""} ${
           matched ? "opacity-100" : "opacity-20"
         }`}
       >
@@ -85,9 +92,10 @@ export function PeriodicTableModal({ open, onClose }: PeriodicTableModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-3 backdrop-blur-sm">
-      <div className="flex max-h-[92vh] w-full max-w-6xl flex-col rounded-2xl border border-slate-800 bg-slate-900 p-4 shadow-2xl sm:p-5">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-3 backdrop-blur-md">
+      <div className="glass-panel flex max-h-[94vh] w-full max-w-6xl flex-col rounded-2xl p-4 sm:p-5">
+        {/* Cabeçalho */}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
           <div>
             <h2 className="text-base font-bold text-white">{t.tableTitle}</h2>
             <p className="text-xs text-slate-400">{t.tableSub}</p>
@@ -98,82 +106,143 @@ export function PeriodicTableModal({ open, onClose }: PeriodicTableModalProps) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className="w-56 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-slate-100 outline-none focus:border-sky-500"
+              className="w-56 rounded-xl border border-white/10 bg-slate-950/80 px-3 py-1.5 text-xs text-slate-100 outline-none transition focus:border-sky-400"
             />
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs text-slate-300 hover:bg-slate-800 hover:text-white"
+              className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-slate-300 transition hover:bg-white/10 hover:text-white"
             >
               {t.close}
             </button>
           </div>
         </div>
 
-        <div className="flex-1 overflow-auto pb-2">
-          {/* Grade principal 18 colunas x 7 períodos */}
-          <div
-            className="grid min-w-[820px] gap-1"
-            style={{ gridTemplateColumns: "repeat(18, minmax(0, 1fr))" }}
-          >
-            {mainElements.map((el) =>
-              renderTile(el, { gridColumn: el.group, gridRow: el.period })
-            )}
-          </div>
-
-          {/* Lantanídeos e Actinídeos */}
-          <div className="mt-3 space-y-1.5 min-w-[820px]">
-            <div className="flex items-center gap-2">
-              <span className="w-28 shrink-0 text-[10px] font-medium text-pink-300">
-                {t.lanthanides}
-              </span>
-              <div
-                className="grid flex-1 gap-1"
-                style={{ gridTemplateColumns: "repeat(15, minmax(0, 1fr))" }}
-              >
-                {lanthanides.map((el) => renderTile(el))}
-              </div>
+        {/* Conteúdo rolável: Inspetor 3D + Grade Completa */}
+        <div className="flex-1 space-y-4 overflow-y-auto pr-1">
+          {/* Painel do Elemento Selecionado (Modelo 3D + Informações) */}
+          <div className="grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-slate-950/70 p-3.5 lg:grid-cols-12">
+            {/* Visualização 3D Interativa do Átomo */}
+            <div className="lg:col-span-6">
+              <ElementAtomPreview3D element={selected} />
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="w-28 shrink-0 text-[10px] font-medium text-orange-300">
-                {t.actinides}
-              </span>
-              <div
-                className="grid flex-1 gap-1"
-                style={{ gridTemplateColumns: "repeat(15, minmax(0, 1fr))" }}
-              >
-                {actinides.map((el) => renderTile(el))}
+            {/* Ficha Técnica Completa */}
+            <div className="flex flex-col justify-between gap-3 lg:col-span-6">
+              <div className="flex items-center gap-3.5">
+                <div
+                  className={`flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl border-2 ${
+                    CATEGORY_COLORS[selected.category]
+                  }`}
+                >
+                  <span className="font-mono text-[10px] leading-none opacity-80">
+                    {selected.z}
+                  </span>
+                  <span className="text-2xl font-bold leading-tight">
+                    {selected.symbol}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold tracking-tight text-white">
+                    {locale === "en" ? selected.nameEn : selected.name}
+                  </h3>
+                  <p className="text-xs font-medium text-sky-400">
+                    {CATEGORY_LABELS[locale][selected.category]}
+                  </p>
+                </div>
+              </div>
+
+              {/* Grade de propriedades principais */}
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-2.5">
+                  <p className="text-[10px] uppercase tracking-wider text-slate-400">
+                    {t.atomicMass}
+                  </p>
+                  <p className="mt-0.5 font-mono text-sm font-semibold text-sky-300">
+                    {selected.mass} u
+                  </p>
+                </div>
+                <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-2.5">
+                  <p className="text-[10px] uppercase tracking-wider text-slate-400">
+                    {t.electronegativity}
+                  </p>
+                  <p className="mt-0.5 font-mono text-sm font-semibold text-amber-300">
+                    {selected.electronegativity ?? "—"}
+                  </p>
+                </div>
+                <div className="col-span-2 rounded-xl border border-white/[0.07] bg-white/[0.02] p-2.5 sm:col-span-1">
+                  <p className="text-[10px] uppercase tracking-wider text-slate-400">
+                    {t.protonsLabel} / {t.neutronsLabel} / {t.electronsLabel}
+                  </p>
+                  <p className="mt-0.5 font-mono text-xs font-semibold">
+                    <span className="text-rose-400">{selected.z}p⁺</span>
+                    <span className="text-slate-600"> · </span>
+                    <span className="text-slate-300">{neutrons}n⁰</span>
+                    <span className="text-slate-600"> · </span>
+                    <span className="text-sky-400">{selected.z}e⁻</span>
+                  </p>
+                </div>
+              </div>
+
+              {/* Distribuição Eletrônica por Camada (K até Q) */}
+              <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
+                <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  {t.shellsLabel}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {shells.map((count, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center gap-1.5 rounded-lg border border-sky-400/25 bg-sky-500/10 px-2.5 py-1 font-mono text-xs"
+                    >
+                      <span className="font-bold text-sky-300">
+                        {SHELL_NAMES[idx]}
+                      </span>
+                      <span className="text-slate-300">{count}e⁻</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Cartão de detalhes */}
-        <div className="mt-3 grid grid-cols-2 gap-3 rounded-xl border border-slate-800 bg-slate-950/90 p-3.5 sm:grid-cols-4">
-          <div>
-            <p className="text-[11px] text-slate-400">{t.elementLabel}</p>
-            <p className="font-mono text-sm font-bold text-white">
-              {locale === "en" ? selected.nameEn : selected.name} ({selected.symbol})
-            </p>
-          </div>
-          <div>
-            <p className="text-[11px] text-slate-400">{t.atomicMass}</p>
-            <p className="font-mono text-sm font-semibold text-sky-400">
-              Z = {selected.z} · {selected.mass} u
-            </p>
-          </div>
-          <div>
-            <p className="text-[11px] text-slate-400">{t.family}</p>
-            <p className="text-sm font-semibold text-emerald-400">
-              {CATEGORY_LABELS[locale][selected.category]}
-            </p>
-          </div>
-          <div>
-            <p className="text-[11px] text-slate-400">{t.electronegativity}</p>
-            <p className="font-mono text-sm font-semibold text-amber-400">
-              {selected.electronegativity ?? "—"}
-            </p>
+          {/* Grade da Tabela Periódica (18 colunas x 7 períodos) */}
+          <div className="overflow-x-auto pb-1">
+            <div
+              className="grid min-w-[820px] gap-1"
+              style={{ gridTemplateColumns: "repeat(18, minmax(0, 1fr))" }}
+            >
+              {mainElements.map((el) =>
+                renderTile(el, { gridColumn: el.group, gridRow: el.period })
+              )}
+            </div>
+
+            {/* Lantanídeos e Actinídeos */}
+            <div className="mt-2.5 min-w-[820px] space-y-1.5">
+              <div className="flex items-center gap-2">
+                <span className="w-28 shrink-0 text-[10px] font-medium text-pink-300">
+                  {t.lanthanides}
+                </span>
+                <div
+                  className="grid flex-1 gap-1"
+                  style={{ gridTemplateColumns: "repeat(15, minmax(0, 1fr))" }}
+                >
+                  {lanthanides.map((el) => renderTile(el))}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <span className="w-28 shrink-0 text-[10px] font-medium text-orange-300">
+                  {t.actinides}
+                </span>
+                <div
+                  className="grid flex-1 gap-1"
+                  style={{ gridTemplateColumns: "repeat(15, minmax(0, 1fr))" }}
+                >
+                  {actinides.map((el) => renderTile(el))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
