@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { LessonData, Locale } from "@/types/lesson";
+import { LessonData, Locale, ThemeMode } from "@/types/lesson";
 
 type ParamValue = number | string | boolean;
 type SceneParams = Record<string, ParamValue>;
@@ -12,6 +12,7 @@ interface LabState {
   isChallengeCompleted: boolean;
   completedLessons: number[];
   locale: Locale;
+  theme: ThemeMode;
 
   initLesson: (lesson: LessonData) => void;
   setParam: (key: string, value: ParamValue) => void;
@@ -19,6 +20,8 @@ interface LabState {
   setActiveHotspot: (id: string | null) => void;
   resetProgress: () => void;
   setLocale: (locale: Locale) => void;
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
 }
 
 function checkChallenge(
@@ -46,6 +49,7 @@ export const useLabStore = create<LabState>()(
       isChallengeCompleted: false,
       completedLessons: [],
       locale: "pt",
+      theme: "dark",
 
       initLesson: (lesson) => {
         const initialParams = { ...lesson.scene.initialParams };
@@ -98,6 +102,13 @@ export const useLabStore = create<LabState>()(
         }),
 
       setLocale: (locale) => set({ locale }),
+
+      setTheme: (theme) => set({ theme }),
+
+      toggleTheme: () =>
+        set((state) => ({
+          theme: state.theme === "dark" ? "light" : "dark",
+        })),
     }),
     {
       name: "learn-chemistry-progress-v1",
@@ -105,6 +116,7 @@ export const useLabStore = create<LabState>()(
       partialize: (state) => ({
         completedLessons: state.completedLessons,
         locale: state.locale,
+        theme: state.theme,
       }),
     }
   )

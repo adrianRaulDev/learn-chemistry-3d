@@ -285,13 +285,15 @@ function AtomModelRig({
 
 export function ElementAtomPreview3D({ element }: ElementAtomPreview3DProps) {
   const locale = useLabStore((s) => s.locale);
+  const theme = useLabStore((s) => s.theme);
   const t = getText(locale);
   const [paused, setPaused] = useState(false);
   const [showOrbits, setShowOrbits] = useState(true);
   const accentColor = CATEGORY_ACCENT_HEX[element.category] ?? "#38bdf8";
+  const isLight = theme === "light";
 
   return (
-    <div className="relative h-64 w-full overflow-hidden rounded-xl border border-white/10 bg-[#050811] sm:h-72">
+    <div className="relative h-64 w-full overflow-hidden rounded-xl border border-slate-200 bg-[#edf3fa] dark:border-white/10 dark:bg-[#050811] sm:h-72">
       {/* Glow radial sutil na cor da família química */}
       <div
         className="pointer-events-none absolute inset-0 opacity-20"
@@ -305,7 +307,8 @@ export function ElementAtomPreview3D({ element }: ElementAtomPreview3DProps) {
         camera={{ position: [0, 1.4, 6.2], fov: 42 }}
         gl={{ antialias: true, toneMappingExposure: 1.1 }}
       >
-        <ambientLight intensity={0.4} />
+        <color attach="background" args={[isLight ? "#edf3fa" : "#050811"]} />
+        <ambientLight intensity={isLight ? 0.7 : 0.4} />
         <pointLight position={[6, 8, 8]} intensity={1.3} />
         <pointLight position={[-6, -4, -6]} intensity={0.6} color={accentColor} />
 
@@ -342,12 +345,12 @@ export function ElementAtomPreview3D({ element }: ElementAtomPreview3DProps) {
       </Canvas>
 
       {/* Badge superior esquerdo */}
-      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-lg border border-white/10 bg-slate-950/75 px-2.5 py-1 backdrop-blur-md">
+      <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-lg border border-slate-200 bg-white/85 px-2.5 py-1 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-950/75">
         <span
           className="h-2 w-2 rounded-full"
           style={{ backgroundColor: accentColor }}
         />
-        <span className="font-mono text-[11px] font-semibold text-slate-200">
+        <span className="font-mono text-[11px] font-semibold text-slate-800 dark:text-slate-200">
           {t.atomModel3D} · {element.symbol}
         </span>
       </div>
@@ -359,8 +362,8 @@ export function ElementAtomPreview3D({ element }: ElementAtomPreview3DProps) {
           onClick={() => setShowOrbits((v) => !v)}
           className={`rounded-lg border px-2 py-1 text-[10px] font-medium backdrop-blur-md transition ${
             showOrbits
-              ? "border-sky-400/40 bg-sky-500/20 text-sky-200"
-              : "border-white/10 bg-slate-950/70 text-slate-400 hover:text-white"
+              ? "border-sky-500/50 bg-sky-500/15 text-sky-800 dark:border-sky-400/40 dark:bg-sky-500/20 dark:text-sky-200"
+              : "border-slate-200 bg-white/85 text-slate-500 hover:text-slate-900 dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-400 dark:hover:text-white"
           }`}
         >
           {t.orbits}
@@ -368,14 +371,14 @@ export function ElementAtomPreview3D({ element }: ElementAtomPreview3DProps) {
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
-          className="rounded-lg border border-white/10 bg-slate-950/75 px-2 py-1 text-[10px] font-medium text-slate-300 backdrop-blur-md transition hover:border-white/25 hover:text-white"
+          className="rounded-lg border border-slate-200 bg-white/85 px-2 py-1 text-[10px] font-medium text-slate-700 shadow-sm backdrop-blur-md transition hover:border-slate-300 hover:text-slate-950 dark:border-white/10 dark:bg-slate-950/75 dark:text-slate-300 dark:hover:border-white/25 dark:hover:text-white"
         >
           {paused ? `▶ ${t.play}` : `⏸ ${t.pause}`}
         </button>
       </div>
 
       {/* Legenda inferior */}
-      <div className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-slate-950/75 px-3 py-0.5 text-[10px] text-slate-400 backdrop-blur-md">
+      <div className="pointer-events-none absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-200 bg-white/85 px-3 py-0.5 text-[10px] text-slate-600 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-950/75 dark:text-slate-400">
         {t.dragToRotate}
       </div>
     </div>

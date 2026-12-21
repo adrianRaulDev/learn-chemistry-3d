@@ -26,20 +26,22 @@ export function SandboxWorkspace({ allLessons }: { allLessons: LessonData[] }) {
   }, [activePreset, initLesson]);
 
   return (
-    <div className="bg-grid-pattern flex min-h-screen flex-col bg-[#050811]">
+    <div className="bg-grid-pattern flex min-h-screen flex-col bg-[#f4f7fb] transition-colors dark:bg-[#050811]">
       <TopNav isSandbox />
 
-      <div className="border-b border-white/[0.06] bg-slate-950/60 px-5 py-3 backdrop-blur-md">
+      <div className="border-b border-slate-200/80 bg-white/70 px-5 py-3 backdrop-blur-md transition-colors dark:border-white/[0.06] dark:bg-slate-950/60">
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h1 className="text-sm font-semibold tracking-tight text-white">
+            <h1 className="text-sm font-semibold tracking-tight text-slate-900 dark:text-white">
               {t.sandboxTitle}
             </h1>
-            <p className="text-xs text-slate-400">{t.sandboxSub}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {t.sandboxSub}
+            </p>
           </div>
           <Link
             href="/lessons/conheca-o-atomo"
-            className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1 text-xs font-medium text-sky-400 transition hover:border-sky-400/40 hover:bg-white/[0.07]"
+            className="rounded-lg border border-slate-200 bg-slate-100/80 px-3 py-1 text-xs font-medium text-sky-700 transition hover:border-sky-400/50 hover:bg-sky-50 dark:border-white/10 dark:bg-white/[0.03] dark:text-sky-400 dark:hover:border-sky-400/40 dark:hover:bg-white/[0.07]"
           >
             {t.backToLessons}
           </Link>
@@ -53,8 +55,8 @@ export function SandboxWorkspace({ allLessons }: { allLessons: LessonData[] }) {
               onClick={() => setActiveIndex(idx)}
               className={`rounded-xl px-3 py-1.5 text-xs font-medium transition-all ${
                 idx === activeIndex
-                  ? "border border-sky-400/50 bg-sky-500/20 text-sky-200 shadow-[0_0_16px_-4px_rgba(56,189,248,0.5)]"
-                  : "border border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/20 hover:bg-white/[0.07] hover:text-white"
+                  ? "border border-sky-500/50 bg-sky-500/15 text-sky-800 shadow-sm dark:border-sky-400/50 dark:bg-sky-500/20 dark:text-sky-200 dark:shadow-[0_0_16px_-4px_rgba(56,189,248,0.5)]"
+                  : "border border-slate-200 bg-white/80 text-slate-600 hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:border-white/20 dark:hover:bg-white/[0.07] dark:hover:text-white"
               }`}
             >
               {preset.id}. {preset.title}

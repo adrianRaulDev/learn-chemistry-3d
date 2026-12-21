@@ -1,4 +1,5 @@
 export type Locale = "pt" | "en";
+export type ThemeMode = "dark" | "light";
 
 export type SceneType =
   | "atom"

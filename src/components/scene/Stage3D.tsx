@@ -78,100 +78,112 @@ function KeyboardCameraRig({ resetTrigger }: { resetTrigger: number }) {
 
 export function Stage3D({ sceneType, cameraPosition }: Stage3DProps) {
   const locale = useLabStore((s) => s.locale);
+  const theme = useLabStore((s) => s.theme);
   const t = getText(locale);
   const [resetCount, setResetCount] = useState(0);
 
+  const isLight = theme === "light";
+  const bgHex = isLight ? "#edf3fa" : "#070b16";
+
   return (
     <div className="glass-panel relative h-full w-full overflow-hidden rounded-2xl">
-      {/* Subtle radial studio backdrop */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(56,189,248,0.12),transparent_65%)]" />
+      <div
+        className={`pointer-events-none absolute inset-0 ${
+          isLight
+            ? "bg-[radial-gradient(circle_at_50%_35%,rgba(14,165,233,0.12),transparent_65%)]"
+            : "bg-[radial-gradient(circle_at_50%_35%,rgba(56,189,248,0.12),transparent_65%)]"
+        }`}
+      />
 
       <Canvas
         shadows
         dpr={[1, 2]}
         camera={{ position: cameraPosition, fov: 42 }}
-        gl={{ antialias: true, toneMappingExposure: 1.12 }}
+        gl={{ antialias: true, toneMappingExposure: isLight ? 1.05 : 1.12 }}
       >
-        <color attach="background" args={["#070b16"]} />
-        <fog attach="fog" args={["#070b16", 14, 28]} />
+        <color attach="background" args={[bgHex]} />
+        <fog attach="fog" args={[bgHex, 15, 30]} />
 
-        {/* Iluminação de Estúdio (3 pontos + HDRI procedural offline) */}
-        <ambientLight intensity={0.35} />
+        <ambientLight intensity={isLight ? 0.65 : 0.35} />
         <spotLight
           position={[8, 12, 8]}
           angle={0.35}
           penumbra={0.8}
-          intensity={1.8}
+          intensity={isLight ? 1.5 : 1.8}
           castShadow
         />
-        <pointLight position={[-8, 4, -6]} intensity={0.8} color="#38bdf8" />
-        <pointLight position={[6, -4, -6]} intensity={0.5} color="#818cf8" />
+        <pointLight
+          position={[-8, 4, -6]}
+          intensity={isLight ? 0.6 : 0.8}
+          color={isLight ? "#bae6fd" : "#38bdf8"}
+        />
+        <pointLight
+          position={[6, -4, -6]}
+          intensity={0.5}
+          color={isLight ? "#e0e7ff" : "#818cf8"}
+        />
 
         <Environment resolution={256}>
           <group rotation={[-Math.PI / 3, 0, 1]}>
             <Lightformer
               form="ring"
-              intensity={2.2}
+              intensity={isLight ? 2.4 : 2.2}
               position={[0, 10, 0]}
               scale={10}
               rotation={[Math.PI / 2, 0, 0]}
-              color="#e0f2fe"
+              color={isLight ? "#ffffff" : "#e0f2fe"}
             />
             <Lightformer
               form="rect"
-              intensity={1.6}
+              intensity={isLight ? 1.8 : 1.6}
               position={[-6, 4, 4]}
               scale={[8, 4, 1]}
               target={[0, 0, 0]}
-              color="#38bdf8"
+              color={isLight ? "#e0f2fe" : "#38bdf8"}
             />
             <Lightformer
               form="rect"
-              intensity={1.4}
+              intensity={isLight ? 1.4 : 1.4}
               position={[6, 3, -4]}
               scale={[8, 4, 1]}
               target={[0, 0, 0]}
-              color="#c084fc"
+              color={isLight ? "#f1f5f9" : "#c084fc"}
             />
           </group>
         </Environment>
 
-        {/* Partículas sutis de ambiente */}
         <Sparkles
-          count={35}
+          count={32}
           scale={10}
           size={1.4}
           speed={0.25}
-          opacity={0.22}
-          color="#7dd3fc"
+          opacity={isLight ? 0.25 : 0.22}
+          color={isLight ? "#0284c7" : "#7dd3fc"}
         />
 
         <SceneRegistry type={sceneType} />
 
-        {/* Sombra de contato realista no piso */}
         <ContactShadows
           position={[0, -2.15, 0]}
-          opacity={0.45}
+          opacity={isLight ? 0.3 : 0.45}
           scale={12}
           blur={2.4}
           far={4.5}
-          color="#020617"
+          color={isLight ? "#64748b" : "#020617"}
         />
 
         <KeyboardCameraRig resetTrigger={resetCount} />
       </Canvas>
 
-      {/* Botão flutuante de Reset de Câmera (Bencho / 60fps style) */}
       <button
         type="button"
         onClick={() => setResetCount((c) => c + 1)}
-        className="absolute right-3.5 top-3.5 rounded-lg border border-white/10 bg-slate-950/70 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 backdrop-blur-md transition hover:border-sky-400/50 hover:bg-slate-900 hover:text-white"
+        className="absolute right-3.5 top-3.5 rounded-lg border border-slate-200/90 bg-white/85 px-2.5 py-1.5 text-[11px] font-medium text-slate-700 shadow-sm backdrop-blur-md transition hover:border-sky-400 hover:bg-white hover:text-sky-700 dark:border-white/10 dark:bg-slate-950/70 dark:text-slate-300 dark:hover:border-sky-400/50 dark:hover:bg-slate-900 dark:hover:text-white"
       >
         ⟳ {locale === "en" ? "Reset View" : "Centralizar Câmera"}
       </button>
 
-      {/* Dica de controles na base */}
-      <div className="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/10 bg-slate-950/75 px-3.5 py-1.5 text-[11px] text-slate-400 shadow-lg backdrop-blur-md">
+      <div className="pointer-events-none absolute bottom-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-200/90 bg-white/85 px-3.5 py-1.5 text-[11px] text-slate-600 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-slate-950/75 dark:text-slate-400 dark:shadow-lg">
         {t.cameraHint}
       </div>
     </div>

@@ -23,7 +23,7 @@ export function LessonWorkspace({ lesson }: LessonWorkspaceProps) {
   }, [lesson, initLesson]);
 
   return (
-    <div className="bg-grid-pattern flex min-h-screen flex-col bg-[#050811]">
+    <div className="bg-grid-pattern flex min-h-screen flex-col bg-[#f4f7fb] transition-colors dark:bg-[#050811]">
       <TopNav currentLesson={lesson} />
 
       <main className="grid flex-1 grid-cols-1 gap-4 p-4 lg:grid-cols-12">

@@ -48,10 +48,10 @@ function PhScaleBar({ ph }: { ph: number }) {
   const percent = Math.max(0, Math.min(100, (ph / 14) * 100));
 
   return (
-    <div className="mt-3 rounded-lg border border-slate-800/80 bg-slate-900/70 p-3">
+    <div className="mt-3 rounded-lg border border-slate-200/80 bg-slate-50/80 p-3 dark:border-slate-800/80 dark:bg-slate-900/70">
       <div className="mb-2 flex items-center justify-between text-[11px]">
-        <span className="font-medium text-slate-400">Escala de pH (0 – 14)</span>
-        <span className="font-mono font-semibold text-slate-200">
+        <span className="font-medium text-slate-500 dark:text-slate-400">Escala de pH (0 – 14)</span>
+        <span className="font-mono font-semibold text-slate-800 dark:text-slate-200">
           pH {ph.toFixed(2)}
         </span>
       </div>
@@ -61,7 +61,7 @@ function PhScaleBar({ ph }: { ph: number }) {
           style={{ left: `${percent}%` }}
         />
       </div>
-      <div className="mt-1.5 flex justify-between font-mono text-[10px] text-slate-400">
+      <div className="mt-1.5 flex justify-between font-mono text-[10px] text-slate-500 dark:text-slate-400">
         <span>0 · Ácido</span>
         <span>7 · Neutro</span>
         <span>14 · Básico</span>
@@ -93,14 +93,14 @@ function TitrationCurveChart({
     .join(" ");
 
   return (
-    <div className="mt-3 rounded-lg border border-slate-800/80 bg-slate-900/70 p-3">
+    <div className="mt-3 rounded-lg border border-slate-200/80 bg-slate-50/80 p-3 dark:border-slate-800/80 dark:bg-slate-900/70">
       <div className="mb-1.5 flex items-center justify-between text-[11px]">
-        <span className="font-medium text-slate-400">Curva de Titulação (pH × mL)</span>
-        <span className="font-mono text-pink-400">pH {currentPh.toFixed(2)}</span>
+        <span className="font-medium text-slate-500 dark:text-slate-400">Curva de Titulação (pH × mL)</span>
+        <span className="font-mono text-pink-600 dark:text-pink-400">pH {currentPh.toFixed(2)}</span>
       </div>
       <svg viewBox={`0 0 ${width} ${height}`} className="h-28 w-full overflow-visible">
-        <line x1={pad} y1={mapY(7)} x2={width - pad} y2={mapY(7)} stroke="#334155" strokeDasharray="3 3" strokeWidth="1" />
-        <path d={pathD} fill="none" stroke="#38bdf8" strokeWidth="2" />
+        <line x1={pad} y1={mapY(7)} x2={width - pad} y2={mapY(7)} stroke="#94a3b8" strokeDasharray="3 3" strokeWidth="1" />
+        <path d={pathD} fill="none" stroke="#0284c7" strokeWidth="2" />
         <circle cx={mapX(naohVolume)} cy={mapY(currentPh)} r="4.5" fill="#ec4899" stroke="#ffffff" strokeWidth="1.5" />
       </svg>
       <div className="flex justify-between font-mono text-[10px] text-slate-500">
@@ -296,23 +296,23 @@ export function LabMonitor({ hideChallenge = false }: { hideChallenge?: boolean 
     switch (accent) {
       case "positive":
       case "acid":
-        return "text-rose-400";
+        return "text-rose-600 dark:text-rose-400";
       case "negative":
       case "base":
-        return "text-sky-400";
+        return "text-sky-700 dark:text-sky-400";
       case "neutral":
-        return "text-slate-200";
+        return "text-slate-800 dark:text-slate-200";
       default:
-        return "text-emerald-400";
+        return "text-emerald-700 dark:text-emerald-400";
     }
   };
 
   return (
-    <section className="glass-panel rounded-2xl p-4 text-slate-100">
-      <div className="mb-3 flex items-center justify-between border-b border-slate-800 pb-2">
+    <section className="glass-panel rounded-2xl p-4 text-slate-800 dark:text-slate-100">
+      <div className="mb-3 flex items-center justify-between border-b border-slate-200/80 pb-2 dark:border-slate-800">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-400">
+          <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
             {t.labMonitor}
           </h3>
         </div>
@@ -323,9 +323,9 @@ export function LabMonitor({ hideChallenge = false }: { hideChallenge?: boolean 
         {visibleMetrics.map((metric) => (
           <div
             key={metric.key}
-            className="rounded-lg border border-slate-800/80 bg-slate-900/70 px-3 py-2"
+            className="rounded-lg border border-slate-200/80 bg-slate-50/80 px-3 py-2 dark:border-slate-800/80 dark:bg-slate-900/70"
           >
-            <p className="text-[11px] font-medium text-slate-400">
+            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
               {metric.label}
             </p>
             <p
@@ -352,25 +352,25 @@ export function LabMonitor({ hideChallenge = false }: { hideChallenge?: boolean 
         <div
           className={`mt-4 rounded-lg border p-3 transition-colors ${
             isChallengeCompleted
-              ? "border-emerald-500/50 bg-emerald-950/40"
-              : "border-amber-500/30 bg-amber-950/20"
+              ? "border-emerald-500/40 bg-emerald-50 dark:border-emerald-500/50 dark:bg-emerald-950/40"
+              : "border-amber-400/50 bg-amber-50/80 dark:border-amber-500/30 dark:bg-amber-950/20"
           }`}
         >
           <div className="mb-1 flex items-center justify-between">
             <span
               className={`text-xs font-semibold uppercase tracking-wide ${
-                isChallengeCompleted ? "text-emerald-400" : "text-amber-400"
+                isChallengeCompleted ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"
               }`}
             >
               {isChallengeCompleted ? t.challengeDone : t.challengeTitle}
             </span>
             {isChallengeCompleted && (
-              <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
+              <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
                 {t.saved}
               </span>
             )}
           </div>
-          <p className="text-xs leading-relaxed text-slate-300">
+          <p className="text-xs leading-relaxed text-slate-700 dark:text-slate-300">
             {currentLesson.tabs.challenge.prompt}
           </p>
         </div>

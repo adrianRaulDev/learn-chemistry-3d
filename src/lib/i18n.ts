@@ -46,6 +46,8 @@ export const UI_TEXT = {
     pause: "Pausar",
     play: "Animar",
     orbits: "Órbitas",
+    lightMode: "Modo Claro",
+    darkMode: "Modo Escuro",
   },
   en: {
     brandTitle: "Learn Chemistry 3D",
@@ -92,6 +94,8 @@ export const UI_TEXT = {
     pause: "Pause",
     play: "Animate",
     orbits: "Orbits",
+    lightMode: "Light Mode",
+    darkMode: "Dark Mode",
   },
 } as const;
 

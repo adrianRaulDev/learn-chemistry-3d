@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ThemeSync } from "@/components/layout/ThemeSync";
 
 export const metadata: Metadata = {
   title: "Aprenda Química 3D — Lições Interativas",
@@ -12,8 +13,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
-      <body className="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+    <html lang="pt-BR" className="dark" suppressHydrationWarning>
+      <body className="antialiased transition-colors duration-200 selection:bg-sky-500/30 selection:text-sky-900 dark:selection:text-sky-200">
+        <ThemeSync />
         {children}
       </body>
     </html>
